@@ -61,6 +61,11 @@ jobs:
       - name: Check the built corrections page against the withdrawal
         run: bash scripts/stamp-withdrawal.sh --check-built public
 
+      - name: Check every internal fragment link against the built site
+        # Zola's own checker only sees markdown links; template hrefs (footer
+        # nav, header nav) ship unverified. Scrape the build instead.
+        run: python3 scripts/check-anchors.py public
+
       - name: Refuse a ready pull request that still has an undated withdrawal
         # Merged undated, the site stops building on main and every later deploy
         # waits for a stamp. That happened once. A draft may stay undated; a

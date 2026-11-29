@@ -82,6 +82,11 @@ jobs:
         # anything is changed in AWS.
         run: bash scripts/stamp-withdrawal.sh --check-built public
 
+      - name: Check every internal fragment link against the built site
+        # Zola's own checker only sees markdown links; template hrefs (footer
+        # nav, header nav) ship unverified. Scrape the build instead.
+        run: python3 scripts/check-anchors.py public
+
       - name: Purge unused CSS
         run: |
           npm install -g purgecss

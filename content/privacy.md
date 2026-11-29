@@ -87,7 +87,7 @@ allowed to do with it.* Our answers:
 
 ## Our track record
 
-We have served high-profile and security-sensitive clients for over
+We have served security-sensitive clients for over
 twenty-seven years. For long-standing clients, that includes holding
 credentials, payment information, and other deeply sensitive material
 under strong encryption that only we can decrypt. **We have never had a

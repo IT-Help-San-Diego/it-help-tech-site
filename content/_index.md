@@ -49,133 +49,10 @@ twitter_card        = "summary_large_image"
       "name": "Do you provide same-day service in La Jolla?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Often yes, schedule permitting—especially for Mac, Wi‑Fi, and email issues. Call or book and we’ll confirm the earliest available slot."
+        "text": "Often yes, schedule permitting — especially for Mac, Wi‑Fi, and email issues. Same-day emergency callouts for non-clients are by appointment only. Call or book and we’ll confirm the earliest available slot."
       }
     }
   ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": "https://www.it-help.tech/#business",
-  "name": "IT Help San Diego",
-  "legalName": "IT Help San Diego Inc.",
-  "url": "https://www.it-help.tech/",
-  "image": "https://www.it-help.tech/images/og-home.png",
-  "logo": "https://www.it-help.tech/images/og-home.png",
-  "hasMap": "https://maps.app.goo.gl/hXw49HPZZkWU7s5E9",
-  "telephone": "+1-619-853-5008",
-  "priceRange": "$$$",
-  "slogan": "Apple-centric IT support—no monthly retainers",
-  "foundingDate": "2025",
-  "founder": {
-    "@type": "Person",
-    "name": "Carey Balboa"
-  },
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "888 Prospect Street Suite 200",
-    "addressLocality": "La Jolla",
-    "addressRegion": "CA",
-    "postalCode": "92037",
-    "addressCountry": "US"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 32.8450,
-    "longitude": -117.2760
-  },
-  "areaServed": [
-    {
-      "@type": "City",
-      "name": "San Diego"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "San Diego County"
-    }
-  ],
-  "sameAs": [
-    "https://www.linkedin.com/company/it-help-san-diego"
-  ],
-  "description": "Apple‑centric IT and deep-research diagnostics for La Jolla & San Diego — Mac first, with Linux and Windows. Software, systems, networks, and data — not physical devices. No monthly retainers.",
-  "knowsAbout": [
-    "macOS troubleshooting",
-    "iOS troubleshooting",
-    "Wi‑Fi design and troubleshooting",
-    "DNS",
-    "SPF",
-    "DKIM",
-    "DMARC",
-    "Google Workspace migrations",
-    "endpoint security",
-    "data extraction for legal matters"
-  ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Core Services",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "macOS & iOS troubleshooting"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Wi‑Fi / network troubleshooting and design"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Email deliverability and domain security (SPF/DKIM/DMARC)"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Cybersecurity hardening and ethical remote support"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Data extraction (email and iMessage) for law firms"
-        }
-      }
-    ]
-  },
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": [
-      "https://schema.org/Monday",
-      "https://schema.org/Tuesday",
-      "https://schema.org/Wednesday",
-      "https://schema.org/Thursday",
-      "https://schema.org/Friday",
-      "https://schema.org/Saturday",
-      "https://schema.org/Sunday"
-    ],
-    "opens": "08:00",
-    "closes": "20:00",
-    "description": "By appointment only"
-  }],
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "+1-619-853-5008",
-    "contactType": "customer support",
-    "areaServed": "US-CA"
-  }
 }
 </script>
 
@@ -276,7 +153,6 @@ We rescue email from spam folders by aligning SPF, DKIM, and DMARC against the a
 ## Trust signals
 
 - **27+ years** in the field, across macOS, Linux, Windows, network architecture, and DNS.
-- **High-profile clients** in entertainment, legal, restaurant, and medical sectors. Discretion comes standard; logos do not.
 - **A+ DNS posture** on our own infrastructure — the same standards we apply to client domains.
 
 ## The Method
@@ -298,6 +174,24 @@ If you've ever called for tech support and bounced through tiers trying to reach
 **Email going to customers' spam folders.** The off-the-shelf answer is to sign up for a deliverability service or an inbox "warm-up" subscription. The evidence-led answer is to look at what's actually sending mail in your name: usually it's an old appointment-reminder app, or an invoicing tool from three providers ago, that was never properly authorized at the DNS level when it was added. Authorize the ones you still use, shut off the ones you don't, and mail lands. One afternoon of cleanup, no recurring fee.
 
 The same instinct produced our public DNS research platform at <a href="https://dnstool.it-help.tech" class="gold-link" target="_blank" rel="noopener noreferrer">dnstool.it-help.tech</a>, where we publish what we learn from the wire. <a href="https://doi.org/10.5281/zenodo.19468134" class="gold-link" target="_blank" rel="noopener noreferrer">Read the published science →</a>
+
+## Questions {#faq}
+
+### Can you help with PC, Linux, or mixed computer environments?
+
+Yes. Our primary expertise is macOS and iOS, including secure remote troubleshooting (including iPhone/iPad screen sharing when appropriate). We also support Windows and Linux in mixed environments, especially where identity, networking, and email deliverability overlap.
+
+### How is your service different from a Managed Service Provider (MSP)?
+
+We focus on transparent, on-demand help instead of locking clients into monthly fees. No long-term contracts or retainers—just clear billing for actual work performed. The incentive is to solve problems efficiently, not pad hours.
+
+### Do you service physical device damage?
+
+No — that is a body-shop job, and we are not a body shop. We work on operating systems, software, networking, and data security: what runs on the device, not the device itself. For existing clients we offer a concierge device replacement — we pick up a factory-fresh iPhone from Apple and migrate your data on-site while you watch — and for physical-screen work we refer to a vetted local technician.
+
+### Do you provide same-day service in La Jolla?
+
+Often yes, schedule permitting — especially for Mac, Wi‑Fi, and email issues. Same-day emergency callouts for non-clients are by appointment only. Call or book and we'll confirm the earliest available slot.
 
 ## Local credibility
 

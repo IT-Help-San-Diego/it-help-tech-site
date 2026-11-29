@@ -88,7 +88,7 @@
        attribute selector in CSS, so users still get the location cue,
        but screen readers correctly distinguish "current page, Services"
        from a generic "current location" announcement.
-       External links (DNS Tool, Schedule) are skipped — different domains.
+       External links (Schedule) are skipped — different domain.
        Trailing-slash equality is enforced so /services-other/ never
        false-positives onto Services. #}
     <nav class="topbar-nav" aria-label="Primary">
@@ -98,15 +98,20 @@
           {%- if cp == "/services/" %} aria-current="page"
           {%- elif cp is starting_with("/services/") %} aria-current="true"
           {%- endif %}>Services</a></li>
+        <li><a href="/billing/"
+          {%- if cp == "/billing/" %} aria-current="page"
+          {%- elif cp is starting_with("/billing/") %} aria-current="true"
+          {%- endif %}>Pricing</a></li>
         <li><a href="/about/"{% if cp == "/about/" %} aria-current="page"{% endif %}>About</a></li>
         <li><a href="/field-notes/"
           {%- if cp == "/field-notes/" %} aria-current="page"
           {%- elif cp is starting_with("/field-notes/") %} aria-current="true"
           {%- endif %}>Field Notes</a></li>
         <li>
-          <a href="https://dnstool.it-help.tech" target="_blank" rel="noopener noreferrer">
-            DNS Tool <span class="topbar-ext" aria-hidden="true">↗</span>
-          </a>
+          <a href="/dns-tool/"
+            {%- if cp == "/dns-tool/" %} aria-current="page"
+            {%- elif cp is starting_with("/dns-tool/") %} aria-current="true"
+            {%- endif %}>DNS Tool</a>
         </li>
         <li>
           <a href="https://book.squareup.com/appointments/mwhvoaiqecb5o2/location/LA35149CK62SV/services"

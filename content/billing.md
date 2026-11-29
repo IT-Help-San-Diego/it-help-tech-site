@@ -132,7 +132,7 @@ Clear billing, agreed work, documented time.
     "@type": "Service",
     "name": "On-site tech support",
     "serviceType": "On-site tech support",
-    "provider": { "@id": "https://www.it-help.tech/#organization" },
+    "provider": { "@id": "https://www.it-help.tech/#business" },
     "areaServed": "San Diego",
     "description": "We solve tech problems—no monthly retainers."
   },

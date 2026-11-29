@@ -33,7 +33,7 @@ twitter_card        = "summary_large_image"
       "name": "How is your service different from a Managed Service Provider (MSP)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "We focus on transparent, on-demand help instead of locking clients into monthly fees. No long-term contracts or retainers—just clear billing for actual work performed. The incentive is to solve problems efficiently, not pad hours."
+        "text": "We focus on transparent, on-demand help instead of locking clients into monthly fees. No long-term contracts or retainers, just clear billing for actual work performed. The incentive is to solve problems efficiently, not pad hours."
       }
     },
     {
@@ -41,7 +41,7 @@ twitter_card        = "summary_large_image"
       "name": "Do you service physical device damage?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No — that is a body-shop job, and we are not a body shop. We work on operating systems, software, networking, and data security: what runs on the device, not the device itself. For existing clients we offer a concierge device replacement — we pick up a factory-fresh iPhone from Apple and migrate your data on-site while you watch — and for physical-screen work we refer to a vetted local technician."
+        "text": "No, that is a body-shop job, and we are not a body shop. We work on operating systems, software, networking, and data security: what runs on the device, not the device itself. For existing clients we offer a concierge device replacement: we pick up a factory-fresh iPhone from Apple and migrate your data on-site while you watch, and for physical-screen work we refer to a vetted local technician."
       }
     },
     {
@@ -49,7 +49,7 @@ twitter_card        = "summary_large_image"
       "name": "Do you provide same-day service in La Jolla?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Often yes, schedule permitting — especially for Mac, Wi‑Fi, and email issues. Same-day emergency callouts for non-clients are by appointment only. Call or book and we’ll confirm the earliest available slot."
+        "text": "Often yes, schedule permitting, especially for Mac, Wi‑Fi, and email issues. As with all work, by appointment: call or book and we'll confirm the earliest available slot."
       }
     }
   ]
@@ -183,15 +183,15 @@ Yes. Our primary expertise is macOS and iOS, including secure remote troubleshoo
 
 ### How is your service different from a Managed Service Provider (MSP)?
 
-We focus on transparent, on-demand help instead of locking clients into monthly fees. No long-term contracts or retainers—just clear billing for actual work performed. The incentive is to solve problems efficiently, not pad hours.
+We focus on transparent, on-demand help instead of locking clients into monthly fees. No long-term contracts or retainers, just clear billing for actual work performed. The incentive is to solve problems efficiently, not pad hours.
 
 ### Do you service physical device damage?
 
-No — that is a body-shop job, and we are not a body shop. We work on operating systems, software, networking, and data security: what runs on the device, not the device itself. For existing clients we offer a concierge device replacement — we pick up a factory-fresh iPhone from Apple and migrate your data on-site while you watch — and for physical-screen work we refer to a vetted local technician.
+No, that is a body-shop job, and we are not a body shop. We work on operating systems, software, networking, and data security: what runs on the device, not the device itself. For existing clients we offer a concierge device replacement: we pick up a factory-fresh iPhone from Apple and migrate your data on-site while you watch, and for physical-screen work we refer to a vetted local technician.
 
 ### Do you provide same-day service in La Jolla?
 
-Often yes, schedule permitting — especially for Mac, Wi‑Fi, and email issues. Same-day emergency callouts for non-clients are by appointment only. Call or book and we'll confirm the earliest available slot.
+Often yes, schedule permitting, especially for Mac, Wi‑Fi, and email issues. As with all work, by appointment: call or book and we'll confirm the earliest available slot.
 
 ## Local credibility
 

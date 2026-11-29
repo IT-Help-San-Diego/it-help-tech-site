@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Check every internal link with a fragment against the built site.
+"""Check every internal link with a fragment and every JSON-LD @id against the
+built site.
 
 Zola's own link checker only sees markdown links; hrefs written in Tera
 templates (footer nav, header nav) are never checked, so a dead anchor
 like /about#clients can ship. This script walks the built output and
-asserts that every internal href="#frag" (same-page or cross-page)
-resolves to a real id= or name= in the target HTML file.
+asserts that:
+
+1. every internal href="#frag" (same-page or cross-page) resolves to a real
+   id= or name= in the target HTML file;
+2. every page's JSON-LD blocks define every page-local @id they reference
+   (a `{"@id": "…#business"}` reference with no matching definition would
+   dangle after an entity rename);
+3. no @id is defined more than once on a page with conflicting names.
 
 Usage: python3 scripts/check-anchors.py [public_dir]
 Exit code 1 on any broken fragment; prints each one with its source file.
@@ -15,17 +22,25 @@ Notes:
   quotes (id=mac, class=hero). Both quoted and unquoted forms are matched.
 - HTML angles are never trusted: ids are read with a regex over the raw
   bytes, not an attribute parser.
+- Absolute links to the site's own host (www.it-help.tech) count as internal
+  and their fragments are checked here too.
 """
 import html.parser
+import json
 import os
 import re
 import sys
 from urllib.parse import unquote, urlsplit
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else "public"
+SITE_HOST = os.environ.get("IT_HELP_SITE_HOST", "www.it-help.tech")
 
 ID_RE = re.compile(r'\bid=(?:"([^"]+)"|([^\s>]+))', re.I)
 NAME_RE = re.compile(r'\bname=(?:"([^"]+)"|([^\s>]+))', re.I)
+
+JSONLD_RE = re.compile(
+    r'<script[^>]*\btype=["\']?application/ld\+json["\']?[^>]*>(.*?)</script>',
+    re.S | re.I)
 
 
 class AnchorCollector(html.parser.HTMLParser):
@@ -62,7 +77,10 @@ def resolve_target(page_rel, href):
     parsed = urlsplit(href)
     fragment = unquote(parsed.fragment or "")
     path = unquote(parsed.path or "")
-    if parsed.scheme in ("http", "https", "ftp", "mailto", "tel", "data", "javascript"):
+    if parsed.scheme == "https" and parsed.netloc == SITE_HOST:
+        # Own-host absolute URL: treat as internal, verify the fragment.
+        path = path or "/"
+    elif parsed.scheme in ("http", "https", "ftp", "mailto", "tel", "data", "javascript"):
         return None  # external fragment; not ours to verify
     if path.startswith("//"):
         return None
@@ -102,6 +120,82 @@ def resolve_target(page_rel, href):
             return (os.path.normpath(fp), fragment)
     return ("__missing__", path)
 
+
+# ---------------------------------------------------------------- JSON-LD ---
+
+def _walk_json(node, definitions, references):
+    """Collect @id definitions and {"@id"}-only references from parsed JSON."""
+    if isinstance(node, dict):
+        if "@id" in node:
+            keys = set(node.keys())
+            if keys <= {"@id", "@type", "@context"}:
+                references.add(node["@id"])
+            else:
+                definitions.setdefault(node["@id"], []).append(node)
+        for v in node.values():
+            _walk_json(v, definitions, references)
+    elif isinstance(node, list):
+        for item in node:
+            _walk_json(item, definitions, references)
+
+
+def _local_frag(ident):
+    """Return '#frag' for a page-local fragment id, or None for external/no-frag.
+
+    urlsplit().fragment strips the '#', so normalizing to '#frag' is what lets
+    '#business' refs match same-host URL definitions (and vice versa).
+    """
+    if not isinstance(ident, str) or "#" not in ident:
+        return None
+    path, frag = ident.split("#", 1)
+    if not frag:
+        return None
+    if not path:
+        return "#" + frag
+    if urlsplit(ident).netloc == SITE_HOST:
+        return "#" + frag
+    return None  # fragment on another host is not ours to verify
+
+
+def check_jsonld(page_rel):
+    """Return a list of broken JSON-LD @id issues for one built page."""
+    problems = []
+    with open(os.path.join(ROOT, page_rel), encoding="utf-8") as f:
+        text = f.read()
+    blocks = JSONLD_RE.findall(text)
+    if not blocks:
+        # A page without JSON-LD is fine (404-style, redirect stubs, static).
+        return problems
+    definitions = {}
+    references = set()
+    for block in blocks:
+        try:
+            data = json.loads(block)
+        except json.JSONDecodeError as e:
+            problems.append((page_rel, 0, "(JSON-LD)", f"malformed JSON: {e}"))
+            continue
+        _walk_json(data, definitions, references)
+    # Every local reference must have a definition on the same page.
+    defined_frags = {f for ident in definitions if (f := _local_frag(ident))}
+    for ref in sorted(references):
+        f = _local_frag(ref)
+        if f is None:
+            continue  # external entity or no fragment; not ours to verify
+        if f not in defined_frags:
+            problems.append(
+                (page_rel, 0, "(JSON-LD)",
+                 f"reference {ref!r} has no definition on this page"))
+    # Duplicate definitions with conflicting names.
+    for ident, nodes in definitions.items():
+        names = {n.get("name") for n in nodes if isinstance(n, dict) and isinstance(n.get("name"), str)}
+        if len(names) > 1:
+            problems.append(
+                (page_rel, 0, "(JSON-LD)",
+                 f"@id {ident!r} defined {len(nodes)} times with conflicting names: {sorted(names)}"))
+    return problems
+
+
+# ------------------------------------------------------------------- main ---
 
 def main():
     broken = []
@@ -144,12 +238,13 @@ def main():
                     broken.append(
                         (rel, lineno, href,
                          f"fragment #{frag} not in {os.path.relpath(fp, ROOT)}"))
+            broken.extend(check_jsonld(rel))
     if broken:
-        print(f"check-anchors: {len(broken)} broken fragment link(s) in {checked} checked:")
+        print(f"check-anchors: {len(broken)} problem(s) in {checked} fragment links checked:")
         for page, lineno, href, why in broken:
             print(f"  {page}:{lineno}  {href}  ->  {why}")
         sys.exit(1)
-    print(f"check-anchors: OK — {checked} fragment link(s) resolve")
+    print(f"check-anchors: OK — {checked} fragment link(s) resolve, JSON-LD @ids consistent")
     sys.exit(0)
 
 

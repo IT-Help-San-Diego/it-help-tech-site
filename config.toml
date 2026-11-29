@@ -8,14 +8,17 @@ base_url      = "https://www.it-help.tech"
 title         = "IT Help San Diego Inc."
 description   = "Expert Apple IT support in San Diego for homes and businesses. No monthly retainers!"
 generate_sitemap = true
+# Feeds are real: Zola emits both files at the site root, and head.html emits
+# autodiscovery <link rel="alternate"> tags when this is set (verified against
+# Zola 0.22.1, the pinned CI version — the files exist in public/).
+generate_feeds = true
+feed_filenames = ["rss.xml", "atom.xml"]
 
-[[taxonomies]]
-name = "categories"
-feed = true
-
-[[taxonomies]]
-name = "tags"
-feed = true
+# No taxonomies. The field notes carry categories:/tags: front matter purely as
+# inert metadata; nothing renders it, and no taxonomy_list.html template exists
+# (Zola errors, not renders, without one). Declaring taxonomies here implied
+# /tags/ and /categories/ pages and per-term feeds that the build never
+# produced — confirmed against the deployed build at 0.22.1.
 
 [extra]
 #abridgeMode = "switcher"
@@ -23,7 +26,6 @@ js_switcher = false
 js_switcher_default = "dark"
 # enable non-blocking stylesheet loading
 js_prestyle = false
-logo = { file = "logo.svg", height = "48", width = "356", alt = "IT Help San Diego" }
 stylesheets = ["css/abridge.css"]
 author_name = "Carey Balboa"
 copyright = false
@@ -31,45 +33,6 @@ footer_credit = false
 default_og_image      = "/images/og-home.png"
 default_twitter_image = "/images/og-home.png"
 
-[[extra.menu]]
-name   = "Home"
-url    = "/"
-slash  = true
-weight = 1
-
-[[extra.menu]]
-name   = "Services"
-url    = "/services/"
-slash  = true
-weight = 2
-
-[[extra.menu]]
-name   = "Pricing"
-url    = "/billing/"
-slash  = true
-weight = 3
-
-[[extra.menu]]
-name   = "DNS Tool"
-url    = "/dns-tool/"
-slash  = true
-weight = 4
-
-[[extra.menu]]
-name   = "Field Notes"
-url    = "/field-notes/"
-slash  = true
-weight = 5
-
-[[extra.menu]]
-name   = "Our Expertise"
-url    = "/about/"
-slash  = true
-weight = 6
-
-[[extra.menu]]
-name   = "Schedule"
-url    = "https://book.squareup.com/appointments/mwhvoaiqecb5o2/location/LA35149CK62SV/services"
-weight = 99
-blank  = true
-slash  = false
+# The topbar nav is hardcoded in templates/base.html (it carries per-link
+# aria-current logic). Nothing renders config.extra.menu — do not add entries
+# here expecting them to appear in the nav.

@@ -30,17 +30,129 @@
    as valid JSON automatically.
    ============================================================================ #}
 
-{%- set org_id = config.base_url ~ "/#organization" -%}
-{%- set org_logo = "https://www.it-help.tech/logo.svg" -%}
+{%- set org_id = config.base_url ~ "/#business" -%}
+{%- set org_logo = config.base_url ~ "/images/og-home.png" -%}
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["LocalBusiness", "ProfessionalService"],
   "@id": {{ org_id | json_encode | safe }},
-  "name": {{ config.title | json_encode | safe }},
+  "name": "IT Help San Diego",
+  "legalName": "IT Help San Diego Inc.",
   "url": {{ config.base_url | json_encode | safe }},
-  "logo": {{ org_logo | json_encode | safe }}
+  "image": {{ org_logo | json_encode | safe }},
+  "logo": {{ org_logo | json_encode | safe }},
+  "hasMap": "https://maps.app.goo.gl/hXw49HPZZkWU7s5E9",
+  "telephone": "+1-619-853-5008",
+  "priceRange": "$$$",
+  "slogan": "Apple-centric IT support—no monthly retainers",
+  "foundingDate": "2025",
+  "founder": {
+    "@type": "Person",
+    "name": "Carey Balboa"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "888 Prospect Street Suite 200",
+    "addressLocality": "La Jolla",
+    "addressRegion": "CA",
+    "postalCode": "92037",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 32.8450,
+    "longitude": -117.2760
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "San Diego"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "San Diego County"
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/it-help-san-diego"
+  ],
+  "description": "Apple‑centric IT and deep-research diagnostics for La Jolla & San Diego — Mac first, with Linux and Windows. Software, systems, networks, and data — not physical devices. No monthly retainers.",
+  "knowsAbout": [
+    "macOS troubleshooting",
+    "iOS troubleshooting",
+    "Wi‑Fi design and troubleshooting",
+    "DNS",
+    "SPF",
+    "DKIM",
+    "DMARC",
+    "Google Workspace migrations",
+    "endpoint security",
+    "data extraction for legal matters"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Core Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "macOS & iOS troubleshooting"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Wi‑Fi / network troubleshooting and design"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Email deliverability and domain security (SPF/DKIM/DMARC)"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Cybersecurity hardening and ethical remote support"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Data extraction (email and iMessage) for law firms"
+        }
+      }
+    ]
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "https://schema.org/Monday",
+      "https://schema.org/Tuesday",
+      "https://schema.org/Wednesday",
+      "https://schema.org/Thursday",
+      "https://schema.org/Friday",
+      "https://schema.org/Saturday",
+      "https://schema.org/Sunday"
+    ],
+    "opens": "08:00",
+    "closes": "20:00",
+    "description": "By appointment only"
+  }],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+1-619-853-5008",
+    "contactType": "customer support",
+    "areaServed": "US-CA"
+  }
 }
 </script>
 

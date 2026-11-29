@@ -227,7 +227,7 @@ For the underlying hourly consulting rates, travel policy, payment terms, schedu
   "name": "Managed Agent",
   "alternateName": "Transparent Device Maintenance and Security",
   "serviceType": "Managed Endpoint Service",
-  "provider": { "@id": "https://www.it-help.tech/#organization" },
+  "provider": { "@id": "https://www.it-help.tech/#business" },
   "areaServed": "San Diego",
   "url": "https://www.it-help.tech/managed-agent/",
   "description": "Optional month-to-month device maintenance and security layer powered by ManageEngine Endpoint Central Cloud — Security Edition. Per-device subscription, no managed-service contract; live consulting work billed separately at the standard hourly rate.",

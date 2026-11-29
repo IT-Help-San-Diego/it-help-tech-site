@@ -100,7 +100,7 @@ We do not bill recurring fees, retainers, or unattended time.
 ## Privacy, Security & Ethics
 
 * All client data is encrypted and never shared or sold.
-* We have served high-profile and security-sensitive clients for over 27 years.
+* We have served security-sensitive clients for over 27 years.
 * We have never had a data leak and never speak with media or third parties.
 
 ### Business Ethics — Carey’s Promise
@@ -132,7 +132,7 @@ Clear billing, agreed work, documented time.
     "@type": "Service",
     "name": "On-site tech support",
     "serviceType": "On-site tech support",
-    "provider": { "@id": "https://www.it-help.tech/#organization" },
+    "provider": { "@id": "https://www.it-help.tech/#business" },
     "areaServed": "San Diego",
     "description": "We solve tech problems—no monthly retainers."
   },

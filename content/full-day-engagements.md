@@ -146,7 +146,7 @@ For standard hourly rates, minimums, and billing policies, see [Rates & Billing 
   "@type": "Service",
   "name": "Full-Day & Multi-Day IT Engagements",
   "serviceType": "Dedicated full-day and multi-day IT consulting engagements",
-  "provider": { "@id": "https://www.it-help.tech/#organization" },
+  "provider": { "@id": "https://www.it-help.tech/#business" },
   "areaServed": "San Diego",
   "description": "Dedicated full-day and extended-day engagements for complex IT, networking, primary-source technical research, and systems work. Flat-rate pricing for uninterrupted, high-focus execution.",
   "offers": [

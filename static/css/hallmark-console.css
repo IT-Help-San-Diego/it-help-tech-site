@@ -180,9 +180,9 @@ main#main-content article p { max-width: 72ch !important; }
 .homepage-body > h2:has(+ h3) + h3 ~ h3,
 .homepage-body > h3 + p + h3 { border-top: 1px solid var(--hm-rule); }
 
-/* ---- How we work: one-surface panels, 3 across (Console Panels) ---- */
+/* ---- How we work: one-surface panels across (Console Panels) ---- */
 .homepage-body .how-we-work {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1px;
   background: var(--hm-rule); border: 1px solid var(--hm-rule); border-radius: 10px;
   overflow: hidden; margin: 1.6rem 0 0;
 }

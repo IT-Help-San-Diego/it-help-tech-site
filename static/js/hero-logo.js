@@ -122,12 +122,16 @@ function createConstellationState(logo, canvas, context, motionQuery) {
 
 function nodeCountForArea(area) {
   if (area <= 90000) {
-    return 20;
+    return 28;
   }
   if (area <= 160000) {
-    return 24;
+    return 36;
   }
-  return 28;
+  if (area <= 320000) {
+    return 54;
+  }
+  // Full-hero canvas: density tuned so the lattice reads, ~1 node per 8k px²
+  return Math.min(120, Math.round(area / 8000));
 }
 
 const PHI = (1 + Math.sqrt(5)) / 2;
@@ -230,6 +234,14 @@ function seededSpiralPoint(index, count, width, height) {
 
 function createNodes(count, width, height) {
   const nodes = [];
+  // Tetrasemaphore glyphs sprinkled through the field: a subset of nodes
+  // render as their symbol instead of a bare dot (σₕ, σᵥ, C₂, I, Ω).
+  const GLYPHS = ['σₕ', 'σᵥ', 'C₂', 'I', 'Ω', 'σ', '∀'];
+  const glyphCount = Math.max(4, Math.min(12, Math.round(count * 0.16)));
+  const glyphIndexes = new Set();
+  for (let g = 0; g < glyphCount; g += 1) {
+    glyphIndexes.add(Math.floor(randomUnit() * count) % count);
+  }
   for (let index = 0; index < count; index += 1) {
     const seed = seededSpiralPoint(index, count, width, height);
     const driftAngle = seed.angle + Math.PI * 0.5 + (randomUnit() - 0.5) * 1.15;
@@ -240,8 +252,9 @@ function createNodes(count, width, height) {
       vx: Math.cos(driftAngle) * speed,
       vy: Math.sin(driftAngle) * speed,
       depth: 0.35 + randomUnit() * 0.85,
-      radius: 0.75 + randomUnit() * 1.25,
+      radius: 1.05 + randomUnit() * 1.45,
       gold: randomUnit() < 0.3,
+      glyph: glyphIndexes.has(index) ? GLYPHS[Math.floor(randomUnit() * GLYPHS.length)] : null,
       ox: 0,
       oy: 0,
     });
@@ -538,9 +551,10 @@ function resolveLinkAlphaWidth(touchDarkBoost, touchLightBoost, desktopDark, war
   } else if (desktopDark) {
     // Desktop dark mode was previously falling into the bare base values,
     // which produced ~0.02 alpha at typical hero sizes. Match the mobile
-    // dark-mode visibility budget.
-    baseAlpha = warm ? 0.62 : 0.55;
-    baseWidth = warm ? 1.0 : 0.88;
+    // dark-mode visibility budget, slightly stronger so the full-hero
+    // lattice reads as connected (Carey: "more connected, math symbols").
+    baseAlpha = warm ? 0.72 : 0.65;
+    baseWidth = warm ? 1.15 : 1.0;
     alphaScale = 1;
     widthScale = 1;
   } else if (touchLightBoost) {
@@ -585,9 +599,19 @@ function drawNodeDots(state) {
   const touchLightBoost = state.touchViewport && !state.touchDarkBoost;
   const alphaBoost = resolveLinkScale(state.touchDarkBoost, touchLightBoost, 1.12, 1.28);
   const radiusBoost = resolveLinkScale(state.touchDarkBoost, touchLightBoost, 1.12, 1.14);
+  state.context.textAlign = 'center';
+  state.context.textBaseline = 'middle';
   for (const node of state.nodes) {
     const alpha = Math.min(1, (node.gold ? 0.82 : 0.72) * alphaBoost);
     const color = resolveNodeDotColor(node.gold, state.touchDarkBoost, touchLightBoost);
+    if (node.glyph) {
+      // A Tetrasemaphore glyph marks this point: draw the symbol large and
+      // clearly instead of a bare dot, keeping the field connected but alive.
+      state.context.font = `${Math.round(node.radius * 10 * radiusBoost)}px ui-monospace, 'SF Mono', Menlo, monospace`;
+      state.context.fillStyle = `rgba(${color}, ${Math.min(1, alpha * 0.75)})`;
+      state.context.fillText(node.glyph, node.ox, node.oy);
+      continue;
+    }
     state.context.beginPath();
     state.context.arc(node.ox, node.oy, node.radius * radiusBoost, 0, Math.PI * 2);
     state.context.fillStyle = `rgba(${color}, ${alpha})`;

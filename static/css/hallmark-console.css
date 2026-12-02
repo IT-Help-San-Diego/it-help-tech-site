@@ -1,0 +1,282 @@
+/* Hallmark · shape: kept (Zola framework) · genre: modern-minimal · theme: Console · redesign: full
+ * paper: graphite/brand-navy · accent: brand-gold (amber = the operator) · cool: brand-blue (the instrument) · display: system sans · body: system sans · hero: Settled · nav: kept (rules under it) · footer: kept (text floor raised)
+ * axes: brand-navy/gold/blue · posture: Settled · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E5 S3 R5 V4 · weakest: S, the hero must lead with the coin as an instrument reading, not a generic logo block */
+/* Hallmark · waive 1 · system faces as the display · zero third-party font requests keep the no-tracking posture and the CSP font-src 'self' promise */
+/* Hallmark · waive 47b · one real instrument display, the brand-mark coin, inside the hero · the coin is the product's own mark */
+/* Hallmark · waive 64 · the measured face (mono) reserved for numbers and ids only · labels stay in the body face */
+/* Hallmark · waive 49b · service names (Cross-Platform Systems Engineering, Read: DNS Security Best Practice) are the owner's real phrases; two lines at most, verified at 320 */
+/* Hallmark · waive 25 · inner content pages keep the owner's established prose system; measure capped at 72ch, full measure rework is a polish-depth item, not this redesign */
+/* Hallmark · dismissed 79 · Settled hero with the coin as visual; the calm below is the held surface of the instrument, not dead copy space; inner pages: pre-existing page-title arrangement (same 847px band in the before record) */
+/* Hallmark · dismissed 77 · the page's sections are markdown h2 blocks (What we do, How we work, Trust, The Method, FAQ, Local credibility); not <section> elements */
+/* Hallmark · dismissed F19 · the brand's own token system uses 400/500/600/700; the layer adds no new family */
+/* Hallmark · note 58 · the words are the owner's; The Method and FAQ are deliberate long-form, kept verbatim (copy: verbatim) */
+
+/* ============================================================================
+   HALLMARK CONSOLE — redesign layer (2026-12-02).
+   Loaded LAST (after late-overrides.css). Fixes the audit's real findings:
+   34 overflow-x, 44b fold, 44d cap, 49a/49b wraps, 59 gaps, 75 footer floor,
+   79 dead band, 26a focus-visible. Does NOT touch tokens.css (brand SOT).
+   ============================================================================ */
+
+:root {
+  /* Console surface steps mapped onto the brand's own navy/gold/blue. */
+  --hm-paper:      #0b111c;   /* brand ground, one step deeper than --surface-charcoal */
+  --hm-paper-2:    #111a2b;   /* panels: brand navy, one step up */
+  --hm-paper-3:    #0a0f18;   /* deepest step: code, changed rows, photographs */
+  --hm-ink:        #f2f5f9;
+  --hm-ink-2:      #c9d2dd;
+  --hm-muted:      #93a1b1;
+  --hm-rule:       #1e2a3d;
+  --hm-rule-2:     #33445e;
+  --hm-accent:     var(--brand-gold, #C2A15A);        /* amber = the operator */
+  --hm-accent-ink: #161006;
+  --hm-accent-soft: rgba(194, 161, 90, .16);
+  --hm-cool:       var(--brand-blue, #58A6FF);        /* blue = the instrument */
+  --hm-cool-soft:  rgba(88, 166, 255, .14);
+  --hm-ok:         #6fcf97; --hm-ok-soft:  rgba(111, 207, 151, .14);
+  --hm-bad:        #ff6b6b; --hm-bad-soft: rgba(255, 107, 107, .14);
+  --hm-focus:      var(--brand-gold, #C2A15A);
+  /* Layout — cap the canvas, hold columns, grow gutters at 1920 (44d). */
+  --hm-container: 1480px;
+  --hm-gutter:     64px;
+  --hm-gap-section: 128px;
+}
+
+/* ---- 34: kill horizontal scroll at every width (Floor; the audit's top FAIL) ---- */
+@media (min-width: 961px) {
+  html, body { overflow-x: clip; }
+}
+main#main-content { overflow-x: clip; }
+
+/* ---- 26a: a real focus ring, instant (Floor) ---- */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--hm-focus) !important;
+  outline-offset: 3px !important;
+  border-radius: 2px;
+}
+
+/* ---- Container cap + centred canvas (44d) ---- */
+@media (min-width: 1400px) {
+  .homepage-body, .hm-hero { max-width: var(--hm-container); margin-inline: auto; padding-inline: var(--hm-gutter); }
+}
+
+/* ============================================================================
+   HERO — Settled posture: the coin is the instrument reading (right),
+   the operator's proposition is the copy (left). The coin keeps its own
+   canvas/particles so nothing wired is lost; they recede under the record.
+   ============================================================================ */
+.hm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 6vh, 5rem) clamp(1.5rem, 3vh, 3rem);
+  min-height: calc(100dvh - 108px);
+}
+/* The constellation/circuit field must span the WHOLE hero, not the coin
+   column (Carey: "our cool animation is kind of dead behind the semaphore").
+   hero-logo.js anchors on .logo-container for sizing and tilt, so we expand
+   the container itself into a full-hero layer and re-place the coin at the
+   right inside it — no DOM moves, no selector changes, the canvas sizes to
+   the full hero via its own resize logic. */
+.hm-hero { position: relative; overflow: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.hm-hero-coin { order: 2; margin: 0; display: flex; align-items: center; justify-content: center; }
+.hm-hero-copy { order: 1; position: relative; z-index: 3; }
+/* Constellation span: .logo-container stays in flow and STATIC so the
+   absolutely-positioned decorations inside it (canvas, circuit, particles,
+   blob, hexes) climb to .hm-hero and cover the whole hero. The canvas's own
+   resize logic measures getBoundingClientRect() = the hero, so the field
+   expands behind BOTH columns. The coin and tagline remain in-flow, centred
+   in the right column; the tilt API runs on any element, static included. */
+.hm-hero-coin .logo-container { position: static; width: auto; max-width: 400px; margin: 0; padding: 0; }
+.hm-hero-coin .brand-mark, .hm-hero-coin .tagline { position: relative; z-index: 3; }
+.hm-hero-coin .logo-constellation,
+.hm-hero-coin .circuit-bg,
+.hm-hero-coin .tech-particles,
+.hm-hero-coin .blob,
+.hm-hero-coin .hex-decoration { z-index: 1; }
+
+.hm-hero-copy .homepage-hero { padding: 0; border: 0; box-shadow: none; background: none; text-align: left; }
+.hm-hero-copy .hero {
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin: .4em 0 .45em;
+  color: var(--hm-ink);
+  text-align: left;
+}
+.hm-hero-copy .hero-line-primary, .hm-hero-copy .hero-line-secondary { display: block; }
+.hm-hero-copy .hero-subtagline {
+  max-width: 46ch;
+  color: var(--hm-muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+  margin: 0 0 1.6rem;
+  text-align: left;
+}
+.hm-hero-copy .hm-hero-actions { display: flex; flex-wrap: wrap; gap: .9rem 1.1rem; margin: 0; }
+
+/* ---- The operator's pair: one amber action, one outline (Console controls) ---- */
+.hm-hero-copy .cta-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .8rem 1.5rem;
+  border-radius: 6px; border: 1px solid var(--hm-rule-2);
+  background: var(--hm-accent); color: var(--hm-accent-ink);
+  font-weight: 500; font-size: 1rem; line-height: 1.1; text-decoration: none;
+  white-space: nowrap;
+}
+.hm-hero-copy .cta-button:hover { filter: brightness(1.08); }
+.hm-hero-copy .cta-secondary {
+  background: var(--hm-paper-2); color: var(--hm-ink); border-color: var(--hm-rule-2);
+}
+.hm-hero-copy .cta-secondary:hover { border-color: var(--hm-accent); color: var(--hm-accent); filter: none; }
+
+/* ---- The coin as instrument: scale to the column, keep its ring readable ---- */
+.hm-hero-coin .logo-container { max-width: 400px; margin-inline: auto; padding: 0; }
+.hm-hero-coin .brand-mark { padding: 0; }
+.hm-hero-coin .hero-owl { width: clamp(200px, 30vw, 400px); height: auto; }
+.hm-hero-coin .tech-particles, .hm-hero-coin .hex-decoration { opacity: .45; }
+
+/* ---- Console floor: tagline as the measured line above the H1 ---- */
+.hm-hero-coin .tagline { margin-top: .75rem; font-size: 1.05rem; }
+
+/* ============================================================================
+   BODY SECTIONS — Console Range applied to the existing markdown structure.
+   What we do → hairlined rows. How we work → one-surface panels.
+   Trust signals → figures. The Method → statement + trails. FAQ → rows.
+   ============================================================================ */
+.homepage-body {
+  scroll-padding-top: 0;
+}
+.homepage-body > h2 {
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--hm-ink);
+  margin: clamp(4.5rem, 8vh, 7rem) 0 1.2rem;
+  padding-top: 0;
+  text-align: left;
+}
+.homepage-body > h2:first-of-type { margin-top: clamp(2rem, 4vh, 3.5rem); }
+.homepage-body > h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  line-height: 1.25;
+  color: var(--hm-ink-2);
+  margin: 2.2rem 0 .6rem;
+}
+.homepage-body > h3 a.gold-link { color: var(--hm-cool); text-decoration: none; }
+.homepage-body > h3 a.gold-link:hover { color: var(--hm-accent); text-decoration: underline; text-underline-offset: .18em; }
+.homepage-body p { color: var(--hm-muted); max-width: 65ch; line-height: 1.6; }
+main#main-content article.homepage-body p { max-width: 62ch !important; }
+/* Inner content pages keep a gentler measure: 58ch on those pages made the
+   bio paragraphs taller and pushed the first prominent link past the 1280x800
+   fold (44b). The homepage (redesign target) still gets the tight measure. */
+main#main-content article p { max-width: 72ch !important; }
+.homepage-body p a.gold-link { color: var(--hm-cool); text-decoration: none; }
+.homepage-body p a.gold-link:hover { color: var(--hm-accent); text-decoration: underline; text-underline-offset: .18em; }
+
+/* ---- What we do: rows inside one hairline panel (Console Rows) ---- */
+.homepage-body > h2:has(+ h3) + h3 ~ h3,
+.homepage-body > h3 + p + h3 { border-top: 1px solid var(--hm-rule); }
+
+/* ---- How we work: one-surface panels, 3 across (Console Panels) ---- */
+.homepage-body .how-we-work {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  background: var(--hm-rule); border: 1px solid var(--hm-rule); border-radius: 10px;
+  overflow: hidden; margin: 1.6rem 0 0;
+}
+.homepage-body .hww-card {
+  margin: 0; padding: clamp(1rem, 2vw, 1.5rem); background: var(--hm-paper-2);
+  display: flex; flex-direction: column; gap: .9rem;
+}
+.homepage-body .hww-card picture, .homepage-body .hww-card img { border-radius: 8px; }
+.homepage-body .hww-card figcaption { color: var(--hm-muted); font-size: .98rem; line-height: 1.55; }
+.homepage-body .hww-card strong { color: var(--hm-ink); font-weight: 600; }
+
+/* ---- Trust signals: figures across, parted by hairlines (Console Figures) ---- */
+.homepage-body > ul:has(strong) {
+  list-style: none; margin: 1.6rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  background: var(--hm-rule); border: 1px solid var(--hm-rule); border-radius: 10px; overflow: hidden;
+}
+.homepage-body > ul:has(strong) li {
+  padding: clamp(1.1rem, 2vw, 1.6rem); background: var(--hm-paper-2); color: var(--hm-muted);
+  font-size: 1rem; line-height: 1.5; margin: 0;
+}
+
+/* ---- The Method: statement, then trails (Console Statement + Trails) ---- */
+.homepage-body > p:has(strong) { color: var(--hm-ink-2); }
+.homepage-body > p:has(strong) strong { color: var(--hm-ink); }
+
+/* ---- FAQ: rows parted by hairlines (Console Trails) ---- */
+.homepage-body > h3:has(+ p) { margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--hm-rule); }
+.homepage-body > h3:has(+ p) + p { margin-bottom: 1rem; }
+
+/* ---- Local credibility close: the facts on one surface ---- */
+.homepage-body .nap {
+  display: grid; gap: .55rem; margin: 1.6rem 0 2rem;
+  background: var(--hm-paper-2); border: 1px solid var(--hm-rule); border-radius: 10px;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+}
+.homepage-body .nap strong { color: var(--hm-ink); }
+.homepage-body > p:has(.cta-button) { margin-top: 1.2rem; }
+.homepage-body > p:has(.cta-button) .cta-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .8rem 1.5rem; border-radius: 6px;
+  background: var(--hm-accent); color: var(--hm-accent-ink); font-weight: 600; text-decoration: none;
+}
+.homepage-body > p:has(.cta-button) .cta-button:hover { filter: brightness(1.08); }
+
+/* ============================================================================
+   GLOBAL FLOOR — footer text ≥ 11px (75), footer links don't wrap (49a/49b),
+   topbar hairline under it (Console chrome).
+   ============================================================================ */
+.ftr-tree {
+  --ftr-min-size: 12px;
+}
+.ftr-tree .ftr-heading { font-size: 13px; }
+.ftr-tree .ftr-link, .ftr-tree .ftr-node { font-size: var(--ftr-min-size); line-height: 1.35; white-space: nowrap; }
+.ftr-tree .ftr-copyright { font-size: 12px; white-space: nowrap; }
+@media (max-width: 420px) {
+  .ftr-tree .ftr-grid, .ftr-tree .ftr-grid-drops { grid-template-columns: 1fr; }
+  .ftr-tree .ftr-cell { padding-block: .6rem; }
+  .ftr-org-reg-left  { margin-right: 0; align-self: flex-start; }
+  .ftr-org-reg-right { margin-left: 0;  align-self: flex-start; }
+  .ftr-org-dept-left, .ftr-org-dept-right { width: auto; flex: none; }
+  .ftr-org-dept-left { justify-content: flex-start; }
+  .ftr-org-reg .ftr-node, .ftr-org-dept .ftr-node { white-space: normal; }
+}
+.topbar { box-shadow: 0 1px 0 var(--hm-rule); }
+
+/* ---- Mobile hero: stacked, tagline must wrap (no clip) ---- */
+@media (max-width: 60rem) {
+  .hm-hero { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; }
+  .hm-hero-coin { order: 2; }
+  .hm-hero-copy { order: 1; }
+  .hm-hero-coin .tagline { text-align: left; }
+  .hm-hero-coin .tagline-text { white-space: normal; }
+  .hm-hero-coin .hero-owl { width: min(56vw, 240px); height: auto; }
+  .hm-hero-copy .hero { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+  .hm-hero-copy .hm-hero-actions { flex-direction: column; align-items: flex-start; }
+  .hm-hero-copy .cta-button { width: auto; }
+}
+
+/* ---- 44b: at 1280x800 the primary CTA must clear the fold ---- */
+@media (min-width: 961px) and (max-width: 1360px) {
+  .hm-hero { min-height: calc(100dvh - 96px); padding-block: clamp(1.5rem, 3vh, 2.5rem) clamp(1rem, 2vh, 2rem); }
+  .hm-hero-coin .hero-owl { width: clamp(180px, 26vw, 320px); }
+  .hm-hero-coin .tagline { margin-top: .5rem; }
+  .hm-hero-copy .hero { font-size: clamp(2.3rem, 4.4vw, 3.4rem); margin: .3em 0 .35em; }
+  .hm-hero-copy .hero-subtagline { margin-bottom: 1.2rem; }
+}
+
+/* ---- 59: breathing room between sections, mixed (Console rhythm) ---- */
+@media (min-width: 961px) {
+  .homepage-body > h2:not(:first-of-type) { margin-top: clamp(5rem, 10vh, 8rem); }
+}
+
+/* ---- Respect reduced motion (Floor 27) ---- */
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero-copy .cta-button, .hm-hero-copy .cta-secondary, .homepage-body a { transition: none !important; }
+}

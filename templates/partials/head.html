@@ -90,6 +90,12 @@
 <link rel="stylesheet"
       href="{{ get_url(path='css/late-overrides.css', trailing_slash=false, cachebust=true) | safe }}">
 
+{# Hallmark Console redesign layer — external (CSP style-src 'self'; no inline
+   styles, no new hashes), loaded last so it wins without touching the brand
+   SOT in tokens.css. Removed on revert: delete this block and the file. #}
+<link rel="stylesheet"
+      href="{{ get_url(path='css/hallmark-console.css', trailing_slash=false, cachebust=true) | safe }}">
+
 {# --- Theme Switcher JS (external) --- #}
 <script defer
         src="{{ get_url(path='js/theme-toggle.min.js', trailing_slash=false) | safe }}"

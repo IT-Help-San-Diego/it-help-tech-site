@@ -101,17 +101,6 @@ twitter_card        = "summary_large_image"
 </script>
 
 
-<!-- Homepage hero heading -->
-<section class="homepage-hero">
-  <h1 class="hero">
-    <span class="hero-line-primary">We solve tech problems.</span>
-    <span class="hero-line-secondary">No monthly retainers.</span>
-  </h1>
-  <p class="hero-subtagline">Apple-centric IT, deep-research diagnostics, systems &amp; networks — La Jolla concierge for greater San Diego.</p>
-</section>
-
-<p><a class="cta-button" href="https://book.squareup.com/appointments/mwhvoaiqecb5o2/location/LA35149CK62SV/services" target="_blank" rel="noopener noreferrer">Book an On‑Site Visit</a></p>
-<p><a class="cta-button cta-secondary" href="https://dnstool.it-help.tech" target="_blank" rel="noopener noreferrer">See Our Research</a></p>
 
 ## What we do
 

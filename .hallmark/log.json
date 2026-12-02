@@ -1,0 +1,27 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page (home hero + chrome; inner pages inherit)",
+  "shape": "kept",
+  "theme": "console",
+  "genre": "modern-minimal",
+  "axes": "brand-navy/gold/blue",
+  "hero": "Settled",
+  "nav": "kept",
+  "footer": "kept",
+  "imagery": "brand coin + existing photos",
+  "sections": "what-we-do/how-we-work/trust/method/faq/credibility (kept)",
+  "signature": "the METACOGNITIVE coin as instrument reading",
+  "waived": [
+   "1",
+   "47b",
+   "64",
+   "49b",
+   "25"
+  ],
+  "prompt": "La Jolla Apple-centric IT consultant by appointment, showing the research behind the work",
+  "fingerprint": "hm-hero split / hairlined rows / one-surface panels / kept section order",
+  "date": "2026-12-02"
+ }
+]

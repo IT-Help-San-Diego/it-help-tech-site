@@ -1,0 +1,29 @@
+{#- ==========================================================================
+   HOMEPAGE HERO — Console system (Hallmark redesign, 2026-12-02).
+   Copy moved VERBATIM from content/_index.md lines 104-114 (owner's words,
+   byte-identical). Every class, href, target and rel preserved. The
+   METACOGNITIVE coin (hero_logo.html) is the instrument reading on the
+   right; this block is the operator's copy on the left.
+   ========================================================================== -#}
+{# ---------- HERO LOGO (homepage only) ---------- #}
+<section class="hm-hero" aria-label="Hero">
+  <div class="hm-hero-coin">
+    {% include "partials/hero_logo.html" %}
+  </div>
+  <div class="hm-hero-copy">
+    <section class="homepage-hero">
+      <h1 class="hero">
+        <span class="hero-line-primary">We solve tech problems.</span>
+        <span class="hero-line-secondary">No monthly retainers.</span>
+      </h1>
+      <p class="hero-subtagline">Apple-centric IT, deep-research diagnostics, systems &amp; networks — La Jolla concierge for greater San Diego.</p>
+      <p class="hm-hero-actions">
+        <a class="cta-button" href="https://book.squareup.com/appointments/mwhvoaiqecb5o2/location/LA35149CK62SV/services" target="_blank" rel="noopener noreferrer">Book an On‑Site Visit</a>
+        <a class="cta-button cta-secondary" href="https://dnstool.it-help.tech" target="_blank" rel="noopener noreferrer">See Our Research</a>
+      </p>
+    </section>
+  </div>
+</section>
+<script defer
+        src="{{ get_url(path='js/hero-logo.js', trailing_slash=false, cachebust=true) | safe }}"></script>
+{# ---------- /HERO LOGO ---------- #}

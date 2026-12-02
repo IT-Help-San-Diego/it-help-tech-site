@@ -5,7 +5,7 @@ updated: 2026-04-25
 author: Carey Balboa
 categories: [Networking, WiFi, IT Infrastructure]
 tags: [ethernet, wifi, wi-fi 6, wi-fi 7, networking, home networking, office networking, cat6a, cat8, mesh, csma-ca, shannon, ubiquiti, poe]
-description: "Wireless degrades like a photocopy of a photocopy — and the physics of half-duplex CSMA/CA, Shannon-Hartley capacity, and retransmit compounding explains why. Here is how an Ethernet backbone, proper Cat6A/Cat8 cabling, and (sometimes) modern Wi-Fi 6/7 with wired backhaul actually deliver the speed you are paying for to your endpoint."
+description: "Why each wireless hop without a wired backhaul roughly halves your throughput, and how an Ethernet backbone with Cat6A cabling delivers the speed you pay for."
 aliases:
   - /blog/why-your-wireless-network-sucks/
 extra:

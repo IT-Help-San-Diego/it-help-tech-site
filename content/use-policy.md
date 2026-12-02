@@ -7,6 +7,7 @@ aliases = ["/license/", "/reuse/"]
 [extra]
 skip_image = true
 skip_author = true
+breadcrumb_name = "Use & License"
 seo_title = "Use, License & Reuse Policy — IT Help San Diego"
 og_description = "What you can and cannot reuse from www.it-help.tech: corporate content, field notes, DNS Tool references, brand assets, and AI/LLM ingestion posture."
 twitter_description = "Plain-English split of what is reserved, what is openly licensed only when marked, and how AI crawlers fit in."

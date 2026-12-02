@@ -3,6 +3,7 @@ title: Full-Day & Multi-Day Engagements
 description: "Dedicated full-day and extended-day IT engagements for complex networking, primary-source research, and systems work. Flat-rate pricing for uninterrupted, high-focus execution."
 path: full-day-engagements
 extra:
+  skip_auto_breadcrumb: true
   skip_image: true
   skip_author: true
 ---

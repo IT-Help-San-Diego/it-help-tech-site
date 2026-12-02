@@ -34,6 +34,11 @@ Allow: /billing/
 Allow: /managed-agent/
 Allow: /dns-tool/
 
+# Apple (Siri, Spotlight, Safari suggestions) - explicitly allowed
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
 # Traditional Search Bots
 User-agent: Googlebot
 User-agent: Bingbot

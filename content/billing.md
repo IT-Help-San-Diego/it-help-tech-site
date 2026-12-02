@@ -10,6 +10,7 @@ aliases:
 extra:
   skip_image: true
   skip_author: true
+  breadcrumb_name: "Rates & Billing"
 ---
 
 

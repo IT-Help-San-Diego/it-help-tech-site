@@ -7,10 +7,14 @@
    driven from frontmatter — no per-page hand-coded JSON-LD required.
 
    Emitted contexts:
-     • ALL pages         → Organization (publisher), with stable @id anchor
+     • ALL pages         → Organization (publisher), with stable @id anchor,
+                           carrying the founder as a full Person entity at
+                           /about/#person so every page can reference it
      • field-notes posts → Article (or TechArticle via extra.schema_type)
                            + BreadcrumbList (Home → Field Notes → post)
      • field-notes index → Blog
+     • every other page  → BreadcrumbList (Home → page), unless the page
+                           opts out with extra.skip_auto_breadcrumb
 
    Frontmatter knobs (all optional):
      extra.schema_type        → "TechArticle" (default "Article")
@@ -19,7 +23,13 @@
                                 hand-written JSON-LD block and we don't
                                 want any auto-generated supplement)
      extra.author             → author display name (falls back to
-                                page.author, then "Carey Balboa")
+                                page.author, then "Carey Balboa"; the
+                                default author is emitted as a reference
+                                to the shared Person @id)
+     extra.breadcrumb_name    → short label for the auto breadcrumb (falls
+                                back to page.title)
+     extra.skip_auto_breadcrumb → true when the page body carries its own
+                                hand-written BreadcrumbList
      extra.og_image           → image URL (falls back to extra.image,
                                 then config.extra.default_og_image)
 
@@ -32,6 +42,9 @@
 
 {%- set org_id = config.base_url ~ "/#business" -%}
 {%- set org_logo = config.base_url ~ "/images/og-home.png" -%}
+{%- set about_url = config.base_url ~ "/about/" -%}
+{%- set person_id = about_url ~ "#person" -%}
+{%- set person_img = config.base_url ~ "/images/carey-256.avif" -%}
 
 <script type="application/ld+json">
 {
@@ -50,7 +63,25 @@
   "foundingDate": "2025",
   "founder": {
     "@type": "Person",
-    "name": "Carey Balboa"
+    "@id": {{ person_id | json_encode | safe }},
+    "name": "Carey Balboa",
+    "jobTitle": "Founder",
+    "url": {{ about_url | json_encode | safe }},
+    "image": {{ person_img | json_encode | safe }},
+    "description": "Founder of IT Help San Diego. 27 years of IT support work since 1999: Mac and iOS first, with Linux and Windows, DNS and email authentication, Wi-Fi design, and endpoint security.",
+    "worksFor": { "@id": {{ org_id | json_encode | safe }} },
+    "knowsAbout": [
+      "macOS troubleshooting",
+      "iOS troubleshooting",
+      "DNS",
+      "Email authentication (SPF, DKIM, DMARC)",
+      "Wi-Fi design and troubleshooting",
+      "Endpoint security"
+    ],
+    "sameAs": [
+      "https://orcid.org/0009-0000-5237-9065",
+      "https://github.com/IT-Help-San-Diego"
+    ]
   },
   "address": {
     "@type": "PostalAddress",
@@ -177,11 +208,15 @@
   "image": {{ art_img | json_encode | safe }},
   "datePublished": {{ art_date | json_encode | safe }},
   "dateModified": {{ art_updated | json_encode | safe }},
+{%- if art_author == "Carey Balboa" %}
+  "author": { "@id": {{ person_id | json_encode | safe }} },
+{%- else %}
   "author": {
     "@type": "Person",
     "name": {{ art_author | json_encode | safe }},
     "url": {{ art_author_url | json_encode | safe }}
   },
+{%- endif %}
   "publisher": { "@id": {{ org_id | json_encode | safe }} },
   "mainEntityOfPage": {{ art_url | json_encode | safe }},
   "isAccessibleForFree": true,
@@ -240,6 +275,20 @@
     { "@type": "ListItem", "position": 1, "name": "Home",        "item": {{ config.base_url | json_encode | safe }} },
     { "@type": "ListItem", "position": 2, "name": "Field Notes", "item": {{ fn_index_url | json_encode | safe }} },
     { "@type": "ListItem", "position": 3, "name": {{ page.title | json_encode | safe }}, "item": {{ art_url | json_encode | safe }} }
+  ]
+}
+</script>
+
+{%- elif page is defined and page.title and page.path is not starting_with("/field-notes/") and not page.extra.skip_auto_breadcrumb %}
+{%- set crumb_name = page.extra.breadcrumb_name | default(value=page.title) -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ config.base_url | json_encode | safe }} },
+    { "@type": "ListItem", "position": 2, "name": {{ crumb_name | json_encode | safe }}, "item": {{ page.permalink | json_encode | safe }} }
   ]
 }
 </script>

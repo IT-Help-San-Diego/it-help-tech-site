@@ -164,7 +164,7 @@ The original tips below are unchanged in substance — they are the operational 
 6. **Hardware security key** for high-value accounts (the Advanced Protection Program is available to anyone, not only journalists and activists).
 7. **Watch for phishing.** Google will never ask for a verification code by phone. The number-matching device prompt cannot be relayed; it is designed to defeat real-time phishing.
 
-In digital security, an ounce of prevention is worth a pound of cure. With these in place, the worst-case scenario shrinks from "lose access for a week" to "stop, recover in five minutes, move on."
+In digital security, an ounce of prevention is worth a pound of cure. With these in place, the worst-case scenario shrinks from "lose access for a week" to "stop, recover in five minutes, move on." If the obstacle is remembering a long passphrase at all, [Hack Your Engrams: Memorable Passphrases That Stay Private](/field-notes/hack-your-engrams-to-remember-passwords/) is about exactly that.
 
 ---
 

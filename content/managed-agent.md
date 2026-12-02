@@ -10,6 +10,7 @@ aliases:
 extra:
   skip_image: true
   skip_author: true
+  breadcrumb_name: "Managed Agent"
 ---
 
 **$50 per enrolled device per month. Month-to-month. No MSP contract. Live work is separate.**
@@ -188,6 +189,8 @@ A restaurant has many technical assets, but not every asset is a Managed Agent e
 - This is not cyber insurance, not a guarantee against failure, and not unlimited incident response.
 
 Plain English: If you enroll a device, you are agreeing to best-practice management for that device in the ways the platform supports. If you want unmanaged devices, ignored updates, disabled controls, or unsupported exceptions, do not enroll that device in the Managed Agent layer.
+
+What Apple's own defaults already defend against on a Mac, and where a managed endpoint agent adds something they do not, is set out in the field note [Mac Cybersecurity: What Apple Already Protects, What to Add Yourself for Free, and Where the Real Gaps Are](/field-notes/mac-cybersecurity-threats/).
 
 ## Why this platform, and why now
 

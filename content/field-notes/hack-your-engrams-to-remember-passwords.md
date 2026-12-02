@@ -29,7 +29,7 @@ It is outrageous, deeply emotional, and not traceable to publicly searchable fac
 
 ## The Threat Model Most Articles Skip
 
-Standard password guidance assumes the attacker is on the other side of a wire — credential stuffing, phishing, breach replay. Those threats are real and the defenses are well known: a password manager, unique credentials per site, multi-factor authentication, and passkeys wherever the site supports them.
+Standard password guidance assumes the attacker is on the other side of a wire — credential stuffing, phishing, breach replay. Those threats are real and the defenses are well known: a password manager, unique credentials per site, multi-factor authentication, and passkeys wherever the site supports them. What a wrong guess costs you at Apple and Google is covered in [Don't Guess Wrong: Apple, Google, and the Memory Science Behind Account Lockouts](/field-notes/apple-sends-you-to-ijail/).
 
 This note is about a different threat: a person you already trust who happens to be physically present when you type a high-value secret. An assistant leaning over to point at the calendar. A partner walking up to hand you coffee. A friend on the next couch cushion. They are not adversaries today, but a memorized password lives forever and human relationships do not. If they ever become adversarial — or merely careless in conversation — anything they watched you type is now part of the threat surface.
 

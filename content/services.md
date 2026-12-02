@@ -6,6 +6,7 @@ extra:
   seo_title: "Apple IT Consulting Services · La Jolla & San Diego"
   skip_image: true
   skip_author: true
+  breadcrumb_name: "Services"
   og_description: "Engagements with a senior Apple-centric IT consultant in La Jolla, on-site or remote across San Diego. Mac first, with Linux and Windows, Wi‑Fi, DNS and email security in mixed environments. Software, systems, networks, and data — not physical devices. By appointment. No monthly retainers."
   twitter_description: "Engagements with a senior Apple-centric IT consultant in La Jolla, on-site or remote across San Diego. Mac first, with Linux and Windows, Wi‑Fi, DNS and email security in mixed environments. Software, systems, networks, and data — not physical devices. By appointment. No monthly retainers."
   og_title: "Apple IT Consulting Services · La Jolla & San Diego"
@@ -17,25 +18,12 @@ extra:
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebSite",
-      "@id": "https://www.it-help.tech/#website",
-      "url": "https://www.it-help.tech/",
-      "name": "IT Help San Diego",
-      "inLanguage": "en-US",
-      "publisher": {
-        "@id": "https://www.it-help.tech/#business"
-      }
-    },
-    {
       "@type": "WebPage",
       "@id": "https://www.it-help.tech/services/#webpage",
       "url": "https://www.it-help.tech/services",
       "name": "On-site IT Services San Diego (La Jolla) | IT Help San Diego",
       "description": "Apple-centric on-site IT services across San Diego County: Mac & Wi‑Fi troubleshooting, DNS/email deliverability, and cybersecurity. No retainers.",
       "inLanguage": "en-US",
-      "isPartOf": {
-        "@id": "https://www.it-help.tech/#website"
-      },
       "about": {
         "@id": "https://www.it-help.tech/#business"
       },
@@ -355,7 +343,7 @@ System-level support for macOS and iOS, focused on the diagnostics that require 
 
 ## Wi‑Fi & Network Engineering {#wifi}
 
-Bespoke wired and wireless networks for large luxury homes, estates, and small offices. We use Cat6A, Cat8, and fiber backbones, and we design from measured RF data rather than vendor brochures. You buy gear directly from the source; we are not a 40% reseller markup, which means we are free to recommend the right hardware rather than the hardware we are channel-locked into.
+Bespoke wired and wireless networks for large luxury homes, estates, and small offices. We use Cat6A, Cat8, and fiber backbones, and we design from measured RF data rather than vendor brochures. You buy gear directly from the source; we are not a 40% reseller markup, which means we are free to recommend the right hardware rather than the hardware we are channel-locked into. The physics behind that design choice is written up in [Why Your Wireless Network Sucks: Copy of a Copy, and the Ethernet Backbone That Fixes It](/field-notes/why-your-wireless-network-sucks/).
 
 * **Wi‑Fi mesh design and dead-zone elimination** based on actual site survey data.
 * **Network setup and security** for home and office.
@@ -366,7 +354,7 @@ Bespoke wired and wireless networks for large luxury homes, estates, and small o
 
 ## Email Deliverability & DNS Forensics {#dns-email}
 
-We resolve email deliverability and domain-security problems by going to the wire. We read mail headers, verify DKIM signatures byte-for-byte, and check SPF macro expansion against RFC 7208 §7.4 instead of trusting a green checkmark in a vendor dashboard.
+We resolve email deliverability and domain-security problems by going to the wire. We read mail headers, verify DKIM signatures byte-for-byte, and check SPF macro expansion against RFC 7208 §7.4 instead of trusting a green checkmark in a vendor dashboard. The controls and the RFCs behind them are documented in [DNS Security Best Practices: Defend Your Domain with DMARC, SPF & DKIM](/field-notes/dns-security-best-practices/).
 
 * **Email migration and setup**, including Google Workspace.
 * **DNS edits and configuration** for MX, SPF, DKIM, DMARC, DNSSEC, and BIMI.
@@ -376,7 +364,7 @@ We resolve email deliverability and domain-security problems by going to the wir
 
 ## Cybersecurity & Ethical Screen Sharing {#cybersecurity}
 
-Endpoint defense, mobile device security, and remote support that respects client control. Sensitive engagements are handled with discretion appropriate to legal, medical, and high-net-worth contexts.
+Endpoint defense, mobile device security, and remote support that respects client control. Sensitive engagements are handled with discretion appropriate to legal, medical, and high-net-worth contexts. What Apple's defaults already cover on a Mac, and what they do not, is laid out in [Mac Cybersecurity: What Apple Already Protects, What to Add Yourself for Free, and Where the Real Gaps Are](/field-notes/mac-cybersecurity-threats/).
 
 * **Endpoint security** for macOS, Windows, and Linux.
 * **Mobile device security** for iPhone and iPad.

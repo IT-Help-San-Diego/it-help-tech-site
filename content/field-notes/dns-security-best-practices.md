@@ -44,10 +44,10 @@ Without proper DNS security and email authentication, your business is susceptib
 It is worth being precise about which attack each control addresses, because the answer is not "all of email security" — it is a specific, well-documented set of vectors.
 
 - **Direct-domain spoofing.** An attacker sends mail using your exact `From:` domain (`ceo@yourcompany.com`). SPF + DKIM + DMARC are the only layer that defeats this at the protocol level. DMARC `p=reject` instructs receivers to refuse messages that fail alignment.
-- **Lookalike-domain impersonation.** An attacker registers `yourcompany-invoices.com` or `your-company.com`. Email authentication does *not* defend against this — those messages pass authentication for a different domain. This is what CT log monitoring, brand-protection services, and user training defend against. Naming the gap honestly is part of the work.
+- **Lookalike-domain impersonation.** An attacker registers `yourcompany-invoices.com` or `your-company.com`. Email authentication does *not* defend against this — those messages pass authentication for a different domain. This is what CT log monitoring, brand-protection services, and user training defend against. Naming the gap honestly is part of the work. The attribution problem behind that churn of throwaway domains is the subject of [Holding Root Entities Accountable for Spam](/field-notes/holding-root-entities-accountable-for-spam/).
 - **Mail-in-transit interception and downgrade.** An attacker on the network path between sending and receiving mail servers attempts to read or modify the message, or to force a downgrade to plaintext SMTP. This is what **MTA-STS** [^5], **TLS-RPT** [^6], and **DANE for SMTP** [^7] address at the transport tier.
 - **DNS-response forgery.** An attacker injects forged DNS responses to redirect mail flow or impersonate signing keys. This is what **DNSSEC** [^8] addresses by cryptographically signing DNS responses.
-- **Account takeover.** An attacker logs into a legitimate account and sends mail through your real infrastructure. Authentication will pass — because the mail *is* authentic, just sent by the wrong person. This is what MFA, conditional access, and session-binding controls defend against, not DMARC.
+- **Account takeover.** An attacker logs into a legitimate account and sends mail through your real infrastructure. Authentication will pass — because the mail *is* authentic, just sent by the wrong person. This is what MFA, conditional access, and session-binding controls defend against, not DMARC. The endpoint side of that defense is covered in [Mac Cybersecurity: What Apple Already Protects, What to Add Yourself for Free, and Where the Real Gaps Are](/field-notes/mac-cybersecurity-threats/).
 
 The scale of the underlying problem is documented. The FBI Internet Crime Complaint Center (IC3) recorded 880,418 complaints and over $12.5 billion in reported losses in calendar year 2023, with California consistently among the most-affected states [^9]. The Verizon Data Breach Investigations Report continues to identify pretexting and business email compromise as a dominant social-engineering pattern in confirmed breaches [^10]. The point of this section is not to manufacture urgency; it is to scope honestly which losses the controls below can plausibly reduce, and which they cannot.
 
@@ -254,37 +254,6 @@ A BibTeX file for these references is available at [`/field-notes/dns-security-b
         "@type": "Answer",
         "text": "Your domain remains easier to impersonate in phishing and BEC campaigns, which can damage trust, disrupt operations, and create direct financial risk."
       }
-    }
-  ]
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Set Up DMARC, SPF, and DKIM",
-  "description": "A step-by-step guide to securing your business email and domain with SPF, DKIM, DMARC, and practical verification.",
-  "step": [
-    {
-      "@type": "HowToStep",
-      "name": "Check Current Security Status",
-      "text": "Run a baseline audit of your domain to capture current SPF, DKIM, and DMARC posture before making changes."
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Send a Test Email",
-      "text": "Use Red Sift Investigate to generate a test email address. Send an email to it from your CRM or marketing platform to verify delivery headers from those specific services."
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Configure DNS Records",
-      "text": "Log in to your DNS provider (e.g. Cloudflare, GoDaddy) and add the reliable SPF, DKIM, and DMARC records tailored to your domain."
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Verify Enforcement",
-      "text": "Verify propagation and enforcement across SPF, DKIM, and DMARC, then confirm transport controls and mailbox-provider delivery behavior."
     }
   ]
 }

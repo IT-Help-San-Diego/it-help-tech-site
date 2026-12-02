@@ -1,6 +1,6 @@
 +++
 title       = "La Jolla Apple IT Consultant · Senior Mac & Network Help"
-description = "Senior Apple-centric IT consultant for La Jolla and the wider San Diego — Mac first, with Linux and Windows, Wi‑Fi, DNS and email security in mixed environments. Software, systems, networks, and data — not physical devices. By appointment, on-site or remote. 27 years. No monthly retainers."
+description = "Apple-centric IT consultant in La Jolla, serving San Diego County. Mac first, with Linux and Windows, Wi-Fi, DNS and email security. No monthly retainers."
 
 [extra]
 seo_title       = "La Jolla Apple IT Consultant · Senior Mac & Network Help"

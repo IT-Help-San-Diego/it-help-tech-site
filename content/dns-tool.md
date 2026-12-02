@@ -6,6 +6,7 @@ extra:
   seo_title: "DNS & Email Security Auditor"
   skip_image: true
   skip_author: true
+  breadcrumb_name: "DNS Tool"
 ---
 
 DNS Tool is a **professional-grade DNS, email, transport, and brand security auditor** designed to answer one question clearly: *can this domain be trusted on the internet today?*

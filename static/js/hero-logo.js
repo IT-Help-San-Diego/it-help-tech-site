@@ -239,16 +239,57 @@ function seededSpiralPoint(index, count, width, height) {
   };
 }
 
+// The Tetrasemaphore's four states, in the notation's own colours: the mark
+// (ink) from build-record/master/states/states-config.json in the
+// tetrasemaphore repository, and the dark ground (field) each mark is set on
+// in the final-masters record. The group has exactly these four elements.
+const STATE_GLYPHS = [
+  { text: 'I', ink: '213, 175, 100', field: '24, 20, 3' }, // NORMATIVE      #D5AF64 on #181403
+  { text: 'σᵥ', ink: '79, 181, 181', field: '0, 24, 23' }, // NON-NORMATIVE  #4FB5B5 on #001817
+  { text: 'σₕ', ink: '180, 152, 230', field: '23, 18, 29' }, // METACOGNITIVE  #B498E6 on #17121D
+  { text: 'C₂', ink: '226, 92, 96', field: '31, 16, 14' }, // CRITICAL       #E25C60 on #1F100E
+];
+
+// Mathematical texture that is NOT part of the notation. It is drawn in the
+// field's neutral blue, smaller and fainter than a state mark, so it cannot be
+// read as a fifth state. A bare sigma is deliberately absent: beside the two
+// subscripted sigmas it reads as a state mark with its subscript missing.
+const TEXTURE_GLYPHS = ['∀', 'Ω'];
+
+// Slot 0-3 are the four states, one each, so every load shows the whole
+// group. After that, two state marks to each piece of texture.
+function glyphForSlot(slot) {
+  if (slot < STATE_GLYPHS.length) {
+    return STATE_GLYPHS[slot];
+  }
+  if (slot % 3 === 2) {
+    return { text: TEXTURE_GLYPHS[Math.floor(slot / 3) % TEXTURE_GLYPHS.length], texture: true };
+  }
+  return STATE_GLYPHS[slot % STATE_GLYPHS.length];
+}
+
+// Choose which nodes carry a glyph: distinct nodes, at least the four states.
+function assignGlyphs(count) {
+  const wanted = Math.min(count, Math.max(4, Math.min(12, Math.round(count * 0.16))));
+  const assigned = new Map();
+  for (let attempt = 0; assigned.size < wanted && attempt < wanted * 40; attempt += 1) {
+    const index = Math.floor(randomUnit() * count) % count;
+    if (!assigned.has(index)) {
+      assigned.set(index, glyphForSlot(assigned.size));
+    }
+  }
+  // Where no random source exists the draw above repeats one index; fill in order.
+  for (let index = 0; assigned.size < wanted && index < count; index += 1) {
+    if (!assigned.has(index)) {
+      assigned.set(index, glyphForSlot(assigned.size));
+    }
+  }
+  return assigned;
+}
+
 function createNodes(count, width, height) {
   const nodes = [];
-  // Tetrasemaphore glyphs sprinkled through the field: a subset of nodes
-  // render as their symbol instead of a bare dot (σₕ, σᵥ, C₂, I, Ω).
-  const GLYPHS = ['σₕ', 'σᵥ', 'C₂', 'I', 'Ω', 'σ', '∀'];
-  const glyphCount = Math.max(4, Math.min(12, Math.round(count * 0.16)));
-  const glyphIndexes = new Set();
-  for (let g = 0; g < glyphCount; g += 1) {
-    glyphIndexes.add(Math.floor(randomUnit() * count) % count);
-  }
+  const glyphs = assignGlyphs(count);
   for (let index = 0; index < count; index += 1) {
     const seed = seededSpiralPoint(index, count, width, height);
     const driftAngle = seed.angle + Math.PI * 0.5 + (randomUnit() - 0.5) * 1.15;
@@ -261,12 +302,32 @@ function createNodes(count, width, height) {
       depth: 0.35 + randomUnit() * 0.85,
       radius: 1.05 + randomUnit() * 1.45,
       gold: randomUnit() < 0.3,
-      glyph: glyphIndexes.has(index) ? GLYPHS[Math.floor(randomUnit() * GLYPHS.length)] : null,
+      glyph: glyphs.get(index) || null,
       ox: 0,
       oy: 0,
     });
   }
   return nodes;
+}
+
+// No glyph is drawn larger than the headline. The cap is 90% of the smallest
+// headline line as the browser actually rendered it, so the copy outranks the
+// field at every viewport, including phones, where the headline is smallest.
+function resolveGlyphCap() {
+  const lines = document.querySelectorAll(
+    '.hm-hero-copy .hero-line-primary, .hm-hero-copy .hero-line-secondary'
+  );
+  let smallest = Infinity;
+  for (const line of lines) {
+    const px = Number.parseFloat(globalThis.getComputedStyle(line).fontSize);
+    if (px > 0 && px < smallest) {
+      smallest = px;
+    }
+  }
+  if (!Number.isFinite(smallest)) {
+    return 44;
+  }
+  return Math.max(16, Math.round(smallest * 0.9));
 }
 
 function clampNodes(nodes, width, height) {
@@ -283,6 +344,7 @@ function resizeConstellation(state) {
   state.height = Math.max(1, Math.floor(rect.height));
   state.touchViewport = isTouchViewport();
   state.touchDarkBoost = isTouchDarkMode();
+  state.glyphMaxPx = resolveGlyphCap();
   state.targetFrameInterval = resolveTargetFrameInterval(
     state.touchViewport,
     state.touchDarkBoost
@@ -602,18 +664,37 @@ function resolveNodeDotColor(gold, touchDarkBoost, touchLightBoost) {
   return gold ? '213, 173, 54' : '97, 173, 250';
 }
 
-// Tetrasemaphore V4 palette for the glyph nodes, by symbol:
-// I = gold (identity), σᵥ = green (single flip), C₂ = red (double flip),
-// σₕ = purple (metacognitive); Ω and σ fall back to the field's gold/blue.
-const GLYPH_COLORS = {
-  'σₕ': '186, 141, 240',
-  'σᵥ': '106, 201, 128',
-  'C₂': '240, 108, 108',
-  'I': '225, 184, 72',
-  'Ω': '186, 141, 240',
-  'σ': '97, 173, 250',
-  '∀': '225, 184, 72',
-};
+// Draw one glyph node. State marks: the notation's ink, outlined in the
+// notation's own field colour so the mark holds on either theme. Texture: the
+// field's neutral blue, smaller and at half strength. Size never exceeds
+// state.glyphMaxPx, and the glyph is kept wholly inside the canvas.
+function drawGlyph(state, node, radiusBoost) {
+  const context = state.context;
+  const glyph = node.glyph;
+  const cap = state.glyphMaxPx || 44;
+  const floor = Math.min(30, cap);
+  let size = Math.min(cap, Math.max(floor, Math.round(node.radius * 22 * radiusBoost)));
+  if (glyph.texture) {
+    size = Math.max(14, Math.round(size * 0.72));
+  }
+  context.font = `${glyph.texture ? 600 : 700} ${size}px ui-monospace, 'SF Mono', Menlo, monospace`;
+  const halfWidth = context.measureText(glyph.text).width / 2 + 3;
+  const halfHeight = size / 2 + 3;
+  const x = clamp(node.ox, halfWidth, Math.max(halfWidth, state.width - halfWidth));
+  const y = clamp(node.oy, halfHeight, Math.max(halfHeight, state.height - halfHeight));
+  if (glyph.texture) {
+    const lightTheme = document.documentElement.classList.contains('switch');
+    context.fillStyle = `rgba(${lightTheme ? '43, 111, 205' : '97, 173, 250'}, 0.5)`;
+    context.fillText(glyph.text, x, y);
+    return;
+  }
+  context.lineJoin = 'round';
+  context.lineWidth = Math.max(2, size * 0.14);
+  context.strokeStyle = `rgba(${glyph.field}, 0.92)`;
+  context.strokeText(glyph.text, x, y);
+  context.fillStyle = `rgba(${glyph.ink}, 0.98)`;
+  context.fillText(glyph.text, x, y);
+}
 
 function drawNodeDots(state) {
   const touchLightBoost = state.touchViewport && !state.touchDarkBoost;
@@ -625,17 +706,7 @@ function drawNodeDots(state) {
     const alpha = Math.min(1, (node.gold ? 0.82 : 0.72) * alphaBoost);
     const color = resolveNodeDotColor(node.gold, state.touchDarkBoost, touchLightBoost);
     if (node.glyph) {
-      // A Tetrasemaphore glyph marks this point: draw the symbol large in
-      // its V4 color (I gold, σᵥ green, C₂ red, σₕ purple) so it pops off
-      // the moving field — the math names the constellation.
-      const glyphColor = GLYPH_COLORS[node.glyph] || color;
-      const glyphSize = Math.max(30, Math.round(node.radius * 22 * radiusBoost));
-      state.context.font = `700 ${glyphSize}px ui-monospace, 'SF Mono', Menlo, monospace`;
-      // solid halo + full-alpha color: the V4 semaphores mark the field
-      state.context.fillStyle = `rgba(9, 13, 22, ${Math.min(1, alpha + 0.25)})`;
-      state.context.fillText(node.glyph, node.ox, node.oy);
-      state.context.fillStyle = `rgba(${glyphColor}, 0.98)`;
-      state.context.fillText(node.glyph, node.ox, node.oy);
+      drawGlyph(state, node, radiusBoost);
       continue;
     }
     state.context.beginPath();

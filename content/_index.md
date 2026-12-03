@@ -12,6 +12,13 @@ twitter_title       = "La Jolla Apple IT Consultant · Senior Mac & Network Help
 twitter_description = "Senior Apple-centric IT consultant for La Jolla and the wider San Diego — Mac first, with Linux and Windows, Wi‑Fi, DNS and email security in mixed environments. Software, systems, networks, and data — not physical devices. By appointment, on-site or remote. 27 years. No monthly retainers."
 twitter_image       = "/images/og-home.png"
 twitter_card        = "summary_large_image"
+
+# Hero copy, one source. templates/partials/hero_home.html renders these, and
+# infra/llms/build-llms-full.mjs leads this page's section with them, so the
+# headline cannot be on the page and missing from llms-full.txt (or the reverse).
+hero_primary    = "We solve tech problems."
+hero_secondary  = "No monthly retainers."
+hero_subtagline = "Apple-centric IT, deep-research diagnostics, systems & networks — La Jolla concierge for greater San Diego."
 +++
 <script type="application/ld+json">
 {

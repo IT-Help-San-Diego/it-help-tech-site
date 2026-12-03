@@ -114,6 +114,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   line-height: 1.5;
   margin: 0 0 1.6rem;
   text-align: left;
+  /* Diffuse the moving constellation behind this line so it reads with the
+     movement, not against it (owner request). The scrim is paper-tinted,
+     slight, and follows the text — the field still breathes around it. */
+  padding: .35em .55em .45em;
+  margin-left: -.55em;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(17, 26, 43, .92), rgba(17, 26, 43, .60) 62%, rgba(17, 26, 43, .18));
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border-left: 2px solid rgba(194, 161, 90, .35);
+  text-shadow: 0 1px 0 rgba(9, 13, 22, .95);
 }
 .hm-hero-copy .hm-hero-actions { display: flex; flex-wrap: wrap; gap: .9rem 1.1rem; margin: 0; }
 

@@ -595,6 +595,19 @@ function resolveNodeDotColor(gold, touchDarkBoost, touchLightBoost) {
   return gold ? '213, 173, 54' : '97, 173, 250';
 }
 
+// Tetrasemaphore V4 palette for the glyph nodes, by symbol:
+// I = gold (identity), σᵥ = green (single flip), C₂ = red (double flip),
+// σₕ = purple (metacognitive); Ω and σ fall back to the field's gold/blue.
+const GLYPH_COLORS = {
+  'σₕ': '186, 141, 240',
+  'σᵥ': '106, 201, 128',
+  'C₂': '240, 108, 108',
+  'I': '225, 184, 72',
+  'Ω': '186, 141, 240',
+  'σ': '97, 173, 250',
+  '∀': '225, 184, 72',
+};
+
 function drawNodeDots(state) {
   const touchLightBoost = state.touchViewport && !state.touchDarkBoost;
   const alphaBoost = resolveLinkScale(state.touchDarkBoost, touchLightBoost, 1.12, 1.28);
@@ -605,10 +618,16 @@ function drawNodeDots(state) {
     const alpha = Math.min(1, (node.gold ? 0.82 : 0.72) * alphaBoost);
     const color = resolveNodeDotColor(node.gold, state.touchDarkBoost, touchLightBoost);
     if (node.glyph) {
-      // A Tetrasemaphore glyph marks this point: draw the symbol large and
-      // clearly instead of a bare dot, keeping the field connected but alive.
-      state.context.font = `${Math.round(node.radius * 10 * radiusBoost)}px ui-monospace, 'SF Mono', Menlo, monospace`;
-      state.context.fillStyle = `rgba(${color}, ${Math.min(1, alpha * 0.75)})`;
+      // A Tetrasemaphore glyph marks this point: draw the symbol large in
+      // its V4 color (I gold, σᵥ green, C₂ red, σₕ purple) so it pops off
+      // the moving field — the math names the constellation.
+      const glyphColor = GLYPH_COLORS[node.glyph] || color;
+      const glyphSize = Math.max(30, Math.round(node.radius * 22 * radiusBoost));
+      state.context.font = `700 ${glyphSize}px ui-monospace, 'SF Mono', Menlo, monospace`;
+      // solid halo + full-alpha color: the V4 semaphores mark the field
+      state.context.fillStyle = `rgba(9, 13, 22, ${Math.min(1, alpha + 0.25)})`;
+      state.context.fillText(node.glyph, node.ox, node.oy);
+      state.context.fillStyle = `rgba(${glyphColor}, 0.98)`;
       state.context.fillText(node.glyph, node.ox, node.oy);
       continue;
     }

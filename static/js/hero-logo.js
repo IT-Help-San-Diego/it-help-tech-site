@@ -29,12 +29,19 @@ function initLogoTilt(logo) {
     return;
   }
 
+  // Tilt the coin (the decorative mark), never the container: giving
+  // .logo-container a transform would make it the containing block for its
+  // absolutely-positioned descendants, and the constellation canvas would
+  // shrink from the full hero back to the coin box on first hover (Safari
+  // glitch, 2026-12-02; confirmed by screenshots + computed styles).
+  const tiltTarget = logo.querySelector('.brand-mark') || logo;
+
   let tiltAnim;
   const setTilt = (transform) => {
     if (tiltAnim) {
       tiltAnim.cancel();
     }
-    tiltAnim = logo.animate([{ transform }], {
+    tiltAnim = tiltTarget.animate([{ transform }], {
       duration: 100,
       fill: 'forwards',
       easing: 'ease-out',

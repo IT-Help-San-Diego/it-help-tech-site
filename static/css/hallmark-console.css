@@ -271,6 +271,13 @@ main#main-content article p { max-width: 72ch !important; }
   .hm-hero-copy .hero { font-size: clamp(2.1rem, 9vw, 2.8rem); }
   .hm-hero-copy .hm-hero-actions { flex-direction: column; align-items: flex-start; }
   .hm-hero-copy .cta-button { width: auto; }
+  /* Narrow viewports: keep the long inner-page CTA on one line (gate 49a)
+     by allowing it to scale down slightly instead of wrapping. */
+  main#main-content article a.cta-button {
+    white-space: nowrap;
+    font-size: clamp(.78rem, 3.4vw, .92rem);
+    padding-inline: .8em;
+  }
 }
 
 /* ---- 44b: at 1280x800 the primary CTA must clear the fold ---- */

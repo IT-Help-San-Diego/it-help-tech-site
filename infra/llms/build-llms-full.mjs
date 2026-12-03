@@ -87,7 +87,8 @@ function parseFrontmatter(raw, filePath) {
 
   // Extract values. Both TOML and YAML support "key = value" and "key: value" respectively.
   // We only need title, description, and extra.llms_label.
-  const fm = { title: null, description: null, llms_label: null, date: null, updated: null, author: null };
+  const fm = { title: null, description: null, llms_label: null, date: null, updated: null, author: null,
+               hero_primary: null, hero_secondary: null, hero_subtagline: null };
   let inExtra = false;
   for (const line of fmLines) {
     const trimmed = line.trim();
@@ -100,6 +101,8 @@ function parseFrontmatter(raw, filePath) {
       const value = v.replace(/\\"/g, '"').replace(/\\\\/g, "\\");
       if (!inExtra && (k === "title" || k === "description")) fm[k] = value;
       if (inExtra && k === "llms_label") fm.llms_label = value;
+      // Hero copy that a template renders (home page). See content/_index.md.
+      if (inExtra && (k === "hero_primary" || k === "hero_secondary" || k === "hero_subtagline")) fm[k] = value;
     } else {
       // YAML: very narrow subset — top-level "key: value", and extra: block with 2-space indent "  llms_label: value".
       const top = trimmed.match(/^(title|description|date|updated|author):\s*"?(.*?)"?\s*$/);
@@ -452,6 +455,17 @@ function main() {
         out.push("");
         const notice = transformBody(r.notice, "data/corrections.toml", { baseUrl: site.base_url });
         out.push(notice.split("\n").map((l) => (l ? `> ${l}` : ">")).join("\n"));
+        out.push("");
+      }
+      // Hero copy held in front matter and rendered by a template: it is on the
+      // page, so it leads the page's section here, in the page's own order.
+      const heroLines = [fm.hero_primary, fm.hero_secondary].filter(Boolean);
+      if (heroLines.length) {
+        out.push(heroLines.join("\n"));
+        out.push("");
+      }
+      if (fm.hero_subtagline) {
+        out.push(fm.hero_subtagline);
         out.push("");
       }
       if (cleanedBody) {

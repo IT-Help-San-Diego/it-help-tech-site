@@ -37,10 +37,38 @@
   --hm-ok:         #6fcf97; --hm-ok-soft:  rgba(111, 207, 151, .14);
   --hm-bad:        #ff6b6b; --hm-bad-soft: rgba(255, 107, 107, .14);
   --hm-focus:      var(--brand-gold, #C2A15A);
+  --hm-link-hover: var(--hm-accent);
+  /* The ground behind hero text: an rgb triplet so each scrim sets its own alpha. */
+  --hm-scrim-rgb:  17, 26, 43;
+  --hm-text-shadow: 0 1px 0 rgba(9, 13, 22, .95);
   /* Layout — cap the canvas, hold columns, grow gutters at 1920 (44d). */
   --hm-container: 1480px;
   --hm-gutter:     64px;
   --hm-gap-section: 128px;
+}
+
+/* ---- Light theme (html.switch, set by the theme toggle) --------------------
+   Every ink and surface in this layer is a token, so the light theme is a
+   second set of values, not a second set of rules. Without this block the
+   dark inks above were applied on the light page (#FAFBFC): section headings
+   at 1.06:1, service and FAQ headings at 1.47:1, body text at 2.54:1.
+   Values follow the site's existing light palette (abridge :root.switch). */
+:root.switch {
+  --hm-paper:      #fafbfc;
+  --hm-paper-2:    #f0f3f7;
+  --hm-paper-3:    #e6eaf0;
+  --hm-ink:        #1d1d1f;
+  --hm-ink-2:      #343a43;
+  --hm-muted:      #55606e;
+  --hm-rule:       #d8dee7;
+  --hm-rule-2:     #b6c0cd;
+  --hm-accent-soft: rgba(194, 161, 90, .20);
+  --hm-cool:       #2b6fcd;
+  --hm-cool-soft:  rgba(43, 111, 205, .12);
+  --hm-focus:      #2b6fcd;
+  --hm-link-hover: #1f55a3;
+  --hm-scrim-rgb:  250, 251, 252;
+  --hm-text-shadow: 0 1px 0 rgba(255, 255, 255, .9);
 }
 
 /* ---- 34: kill horizontal scroll at every width (Floor; the audit's top FAIL) ---- */
@@ -102,9 +130,29 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-size: clamp(2.6rem, 5.2vw, 4.4rem);
   line-height: 1.03;
   letter-spacing: -0.02em;
-  margin: .4em 0 .45em;
+  margin: .4em auto .45em;
   color: var(--hm-ink);
   text-align: left;
+  /* Diffusion behind the headline: shrink the block to its words so the plate
+     below hugs them. The words do not move: an older !important rule centres
+     this headline, and auto side margins centre the shrunk block the same way. */
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+/* The plate itself. A pseudo-element, so it adds nothing to the layout: the
+   headline, subtagline and buttons keep their positions and the fold is
+   unchanged. It tints and blurs the moving field directly behind the words. */
+.hm-hero-copy .hero::before {
+  content: "";
+  position: absolute;
+  inset: -.06em -.3em -.02em;
+  z-index: -1;
+  border-radius: 14px;
+  background: rgba(var(--hm-scrim-rgb), .58);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  pointer-events: none;
 }
 .hm-hero-copy .hero-line-primary, .hm-hero-copy .hero-line-secondary { display: block; }
 .hm-hero-copy .hero-subtagline {
@@ -120,11 +168,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: .35em .55em .45em;
   margin-left: -.55em;
   border-radius: 8px;
-  background: linear-gradient(90deg, rgba(17, 26, 43, .92), rgba(17, 26, 43, .60) 62%, rgba(17, 26, 43, .18));
+  background: linear-gradient(90deg, rgba(var(--hm-scrim-rgb), .92), rgba(var(--hm-scrim-rgb), .60) 62%, rgba(var(--hm-scrim-rgb), .18));
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   border-left: 2px solid rgba(194, 161, 90, .35);
-  text-shadow: 0 1px 0 rgba(9, 13, 22, .95);
+  text-shadow: var(--hm-text-shadow);
 }
 .hm-hero-copy .hm-hero-actions { display: flex; flex-wrap: wrap; gap: .9rem 1.1rem; margin: 0; }
 
@@ -141,7 +189,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .hm-hero-copy .cta-secondary {
   background: var(--hm-paper-2); color: var(--hm-ink); border-color: var(--hm-rule-2);
 }
-.hm-hero-copy .cta-secondary:hover { border-color: var(--hm-accent); color: var(--hm-accent); filter: none; }
+.hm-hero-copy .cta-secondary:hover { border-color: var(--hm-link-hover); color: var(--hm-link-hover); filter: none; }
 
 /* ---- The coin as instrument: scale to the column, keep its ring readable ---- */
 .hm-hero-coin .logo-container { max-width: 400px; margin-inline: auto; padding: 0; }
@@ -177,7 +225,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   margin: 2.2rem 0 .6rem;
 }
 .homepage-body > h3 a.gold-link { color: var(--hm-cool); text-decoration: none; }
-.homepage-body > h3 a.gold-link:hover { color: var(--hm-accent); text-decoration: underline; text-underline-offset: .18em; }
+.homepage-body > h3 a.gold-link:hover { color: var(--hm-link-hover); text-decoration: underline; text-underline-offset: .18em; }
 .homepage-body p { color: var(--hm-muted); max-width: 65ch; line-height: 1.6; }
 main#main-content article.homepage-body p { max-width: 62ch !important; }
 /* Inner content pages keep a gentler measure: 58ch on those pages made the
@@ -185,7 +233,7 @@ main#main-content article.homepage-body p { max-width: 62ch !important; }
    fold (44b). The homepage (redesign target) still gets the tight measure. */
 main#main-content article p { max-width: 72ch !important; }
 .homepage-body p a.gold-link { color: var(--hm-cool); text-decoration: none; }
-.homepage-body p a.gold-link:hover { color: var(--hm-accent); text-decoration: underline; text-underline-offset: .18em; }
+.homepage-body p a.gold-link:hover { color: var(--hm-link-hover); text-decoration: underline; text-underline-offset: .18em; }
 
 /* ---- What we do: rows inside one hairline panel (Console Rows) ---- */
 .homepage-body > h2:has(+ h3) + h3 ~ h3,
@@ -285,7 +333,7 @@ main#main-content article p { max-width: 72ch !important; }
   .hm-hero { min-height: calc(100dvh - 96px); padding-block: clamp(1.5rem, 3vh, 2.5rem) clamp(1rem, 2vh, 2rem); }
   .hm-hero-coin .hero-owl { width: clamp(180px, 26vw, 320px); }
   .hm-hero-coin .tagline { margin-top: .5rem; }
-  .hm-hero-copy .hero { font-size: clamp(2.3rem, 4.4vw, 3.4rem); margin: .3em 0 .35em; }
+  .hm-hero-copy .hero { font-size: clamp(2.3rem, 4.4vw, 3.4rem); margin: .3em auto .35em; }
   .hm-hero-copy .hero-subtagline { margin-bottom: 1.2rem; }
 }
 

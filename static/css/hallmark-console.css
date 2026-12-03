@@ -313,11 +313,25 @@ main#main-content article p { max-width: 72ch !important; }
   .hm-hero { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; }
   .hm-hero-coin { order: 2; }
   .hm-hero-copy { order: 1; }
-  .hm-hero-coin .tagline { text-align: left; }
+  /* Mobile: the headline is centred (older !important rule), so the whole
+     copy column joins it — subtagline, CTA buttons and the pill all centre
+     under the same axis. The pill is an inline-block inside its text-align
+     parent, so centring its parent is what actually centres the pill
+     (verified live: pill-border centre was 165 vs page centre 195 with
+     text-align:left). Desktop keeps the left-aligned copy per the owner's
+     ruling; this is the stacked/phone layout only. */
+  .hm-hero-coin .tagline { text-align: center !important; }
   .hm-hero-coin .tagline-text { white-space: normal; }
   .hm-hero-coin .hero-owl { width: min(56vw, 240px); height: auto; }
   .hm-hero-copy .hero { font-size: clamp(2.1rem, 9vw, 2.8rem); }
-  .hm-hero-copy .hm-hero-actions { flex-direction: column; align-items: flex-start; }
+  .hm-hero-copy .hero-subtagline {
+    text-align: center !important;
+    margin-inline: auto;
+  }
+  .hm-hero-copy .hm-hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
   .hm-hero-copy .cta-button { width: auto; }
   /* Narrow viewports: keep the long inner-page CTA on one line (gate 49a)
      by allowing it to scale down slightly instead of wrapping. */

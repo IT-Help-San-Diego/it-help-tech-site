@@ -9,6 +9,6 @@
     "check": "zola check"
   },
   "devDependencies": {
-    "lighthouse": "13.6.0"
+    "lighthouse": "13.7.0"
   }
 }

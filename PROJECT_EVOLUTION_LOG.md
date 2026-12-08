@@ -13,6 +13,17 @@ Purpose: Track meaningful AI/developer changes with enough context to roll back 
 
 ## Entries
 
+### 2026-12-08: CloudFront `/images/*` `CORP: cross-origin` behavior + `strip-server-header` guard
+- Actor: AI (Hermes), on the site owner's explicit AWS go-ahead of 8 December 2026.
+- Scope: AWS CloudFront distribution `EQ3CZ9QIS55YX` (`www.it-help.tech`), response-headers policy `it-help-images-headers` (`70577fbd-9def-481e-a7b3-73f993f35492`), `viewer-response` CloudFront Function `strip-server-header`, and post-deploy edge header verification.
+- Files:
+  - `infra/cloudfront/csp-policy-images-v1.json` (new): canonical definition of CloudFront Response Headers Policy `it-help-images-headers` (`70577fbd-9def-481e-a7b3-73f993f35492`), attached to `/images/*` on `EQ3CZ9QIS55YX` (`Cross-Origin-Resource-Policy: cross-origin`, `Cross-Origin-Embedder-Policy: unsafe-none`, HSTS preload, `X-Frame-Options: DENY`, `nosniff`, strict CSP).
+  - `infra/cloudfront/strip-server-header.js` (new, previously untracked in git): canonical source of `viewer-response` CloudFront Function `strip-server-header` (sole consumer across all 10 account distributions is `EQ3CZ9QIS55YX`). Previously overwrote `headers['cross-origin-resource-policy'] = { value: 'same-origin' }` unconditionally after the Response Headers Policy ran, silently clobbering any behavior-specific `CORP` value; now sets `same-origin` only when `headers['cross-origin-resource-policy']` is absent.
+  - `infra/cloudfront/verify-live-headers.sh`: asserts `cross-origin-resource-policy: same-origin` on HTML/text endpoints (`/`, `/services/`, `/corrections/`, `/llms-full.txt`) and `cross-origin-resource-policy: cross-origin` on `/images/og-home.png` and `/images/tetrasemaphore-metacognitive.png` after every deploy.
+  - `infra/cloudfront/README.md`, `PROJECT_EVOLUTION_LOG.md`
+- Why: all social-share preview images (`og-home.png`, `dns-security-dmarc-og.png`) and the hosted email-signature mark (`tetrasemaphore-metacognitive.png`) live under `/images/*` and were inheriting `Cross-Origin-Resource-Policy: same-origin`, which causes cross-origin preview fetchers (iMessage/Apple, Slack, Discord, webmail) to drop the image. Splitting `/images/*` matches the family pattern already live on `organiccomputer.me`, `intellectualresistance.com`, `tetrasemaphore.systems`, and `starcentric.systems` while keeping `/` on `CORP: same-origin` (`Mozilla Observatory v6: Grade A+, Score 160, 12/12 passed`).
+- Rollback: remove `/images/*` cache behavior from `EQ3CZ9QIS55YX` (leaving `DefaultCacheBehavior` on `521afb15-34af-416e-980a-f5bf48c8f71e`) and revert the squash-merge commit of PR `replit/cloudfront-images-corp`.
+
 ### 2026-12-08: On-page SEO alignment — title/body word parity, descriptive anchors, canonical trailing slashes
 - Actor: AI (Hermes), on the site owner's direction of 8 December 2026 following external on-page SEO checks (Seobility, SEOptimer, DebugBear Agentic Browsing). Opened as a pull request (`replit/onpage-seo-alignment`) for review.
 - Scope: home page title/meta/hero subtagline word parity and unambiguous "Senior Apple IT Consultant" ordering, specific inline service anchors in place of repeated generic "Learn more →" links, descriptive per-article "Read: …" links on `/field-notes/`, RFC 3966 `tel:+16198535008` normalization on `/`, and canonical trailing slashes across `templates/partials/_footer-org.html` and `static/llms.txt`. No CSS, script, redirect, security-header, or corrections-register change.

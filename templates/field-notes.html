@@ -106,7 +106,7 @@
         {{ page.summary | default(value=page.content | striptags | truncate(length=160)) | safe }}
       </div>
 
-      <a href="{{ page.permalink }}" class="read-more">Read more &rarr;</a>
+      <a href="{{ page.permalink }}" class="read-more">Read: {{ page.title | split(pat=":") | first }} &rarr;</a>
     </li>
   {% endfor %}
 </ul>

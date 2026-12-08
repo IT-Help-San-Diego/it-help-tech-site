@@ -24,6 +24,7 @@ csp-*.json
 !infra/cloudfront/csp-policy-v0.json
 !infra/cloudfront/csp-policy-v1.json
 !infra/cloudfront/csp-policy-signatures-v1.json
+!infra/cloudfront/csp-policy-images-v1.json
 sub3_diff.patch
 
 # llms-full.txt generator output (regenerated in CI; see infra/llms/README.md)

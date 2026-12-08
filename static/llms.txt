@@ -12,17 +12,17 @@ We are the people you call *after* the hardware shop hands it back working — o
 
 ## Main
 
-- [IT Help San Diego](https://www.it-help.tech)
-- [Pricing](https://www.it-help.tech/billing)
-- [Managed Agent](https://www.it-help.tech/managed-agent)
-- [Services](https://www.it-help.tech/services)
-- [DNS Tool](https://www.it-help.tech/dns-tool)
-- [Our Expertise](https://www.it-help.tech/about)
+- [IT Help San Diego](https://www.it-help.tech/)
+- [Pricing](https://www.it-help.tech/billing/)
+- [Managed Agent](https://www.it-help.tech/managed-agent/)
+- [Services](https://www.it-help.tech/services/)
+- [DNS Tool](https://www.it-help.tech/dns-tool/)
+- [About Carey Balboa](https://www.it-help.tech/about/)
 - [Schedule](https://book.squareup.com/appointments/mwhvoaiqecb5o2/location/LA35149CK62SV/services)
 
 ## Optional
 
-- [Field Notes](https://www.it-help.tech/field-notes)
+- [Field Notes](https://www.it-help.tech/field-notes/)
 
 ## Use, License & Reuse
 
@@ -40,7 +40,7 @@ Diego is reserved.
 
 See the full policy:
 
-- [Use, License & Reuse Policy](https://www.it-help.tech/use-policy)
+- [Use, License & Reuse Policy](https://www.it-help.tech/use-policy/)
 - Repository LICENSE: https://github.com/IT-Help-San-Diego/it-help-tech-site/blob/main/LICENSE
 - Repository NOTICE: https://github.com/IT-Help-San-Diego/it-help-tech-site/blob/main/NOTICE
 

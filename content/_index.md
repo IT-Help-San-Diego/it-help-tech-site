@@ -1,14 +1,14 @@
 +++
-title       = "La Jolla Apple IT Consultant · Senior Mac & Network Help"
-description = "Apple-centric IT consultant in La Jolla, serving San Diego County. Mac first, with Linux and Windows, Wi-Fi, DNS and email security. No monthly retainers."
+title       = "La Jolla Senior Apple IT Consultant · Mac & Network Help"
+description = "Senior Apple-centric IT consultant in La Jolla for San Diego County. Mac first, with Linux, Windows, Wi-Fi, DNS and email security. No monthly retainers."
 
 [extra]
-seo_title       = "La Jolla Apple IT Consultant · Senior Mac & Network Help"
-og_title        = "La Jolla Apple IT Consultant · Senior Mac & Network Help"
+seo_title       = "La Jolla Senior Apple IT Consultant · Mac & Network Help"
+og_title        = "La Jolla Senior Apple IT Consultant · Mac & Network Help"
 og_description  = "Senior Apple-centric IT consultant for La Jolla and the wider San Diego — Mac first, with Linux and Windows, Wi‑Fi, DNS and email security in mixed environments. Software, systems, networks, and data — not physical devices. By appointment, on-site or remote. 27 years. No monthly retainers."
 og_image        = "/images/og-home.png"
 
-twitter_title       = "La Jolla Apple IT Consultant · Senior Mac & Network Help"
+twitter_title       = "La Jolla Senior Apple IT Consultant · Mac & Network Help"
 twitter_description = "Senior Apple-centric IT consultant for La Jolla and the wider San Diego — Mac first, with Linux and Windows, Wi‑Fi, DNS and email security in mixed environments. Software, systems, networks, and data — not physical devices. By appointment, on-site or remote. 27 years. No monthly retainers."
 twitter_image       = "/images/og-home.png"
 twitter_card        = "summary_large_image"
@@ -18,7 +18,7 @@ twitter_card        = "summary_large_image"
 # headline cannot be on the page and missing from llms-full.txt (or the reverse).
 hero_primary    = "We solve tech problems."
 hero_secondary  = "No monthly retainers."
-hero_subtagline = "Apple-centric IT, deep-research diagnostics, systems & networks — La Jolla concierge for greater San Diego."
+hero_subtagline = "Senior Apple-centric IT consultant in La Jolla: deep-research diagnostics, systems & networks for San Diego."
 +++
 <script type="application/ld+json">
 {
@@ -112,16 +112,16 @@ hero_subtagline = "Apple-centric IT, deep-research diagnostics, systems & networ
 ## What we do
 
 ### <a href="/services/#mac" class="gold-link">Mac &amp; Apple Ecosystem</a>
-macOS, iOS, iCloud, and Apple Mail diagnosed at the system level. Storage, sync, performance, and migration handled correctly the first time. <a href="/services/#mac" class="gold-link">Learn more →</a>
+macOS, iOS, iCloud, and Apple Mail diagnosed at the system level. Storage, sync, performance, and migration handled correctly the first time. <a href="/services/#mac" class="gold-link">Mac &amp; iOS service details →</a>
 
 ### <a href="/services/#cross-platform" class="gold-link">Cross-Platform Systems Engineering</a>
-macOS and iOS lead our work, with Linux and Windows getting the same scientific care — a system is a system. From shell scripts to file servers to mixed-OS environments, we engage the problem, not the logo. <a href="/services/#cross-platform" class="gold-link">Learn more →</a>
+macOS and iOS lead our work, with Linux and Windows getting the same scientific care — a system is a system. From shell scripts to file servers to mixed-OS environments, we engage the problem, not the logo. <a href="/services/#cross-platform" class="gold-link">Mixed-OS engineering details →</a>
 
 ### <a href="/services/#wifi" class="gold-link">Wi‑Fi &amp; Network Engineering</a>
-Bespoke wireless and wired networks for large homes, estates, and small offices. Cat6A/Cat8/fiber backbones, mesh design, and dead-zone elimination using measured RF data, not guesswork. <a href="/services/#wifi" class="gold-link">Learn more →</a>
+Bespoke wireless and wired networks for large homes, estates, and small offices. Cat6A/Cat8/fiber backbones, mesh design, and dead-zone elimination using measured RF data, not guesswork. <a href="/services/#wifi" class="gold-link">Wi‑Fi &amp; wired network details →</a>
 
 ### <a href="/services/#dns-email" class="gold-link">Email Deliverability &amp; DNS Forensics</a>
-We rescue email from spam folders by aligning SPF, DKIM, and DMARC against the actual sending surface — including SPF macro expansion checked against RFC 7208 §7.4. <a href="/services/#dns-email" class="gold-link">Learn more →</a>
+We rescue email from spam folders by aligning SPF, DKIM, and DMARC against the actual sending surface — including SPF macro expansion checked against RFC 7208 §7.4. <a href="/services/#dns-email" class="gold-link">Email &amp; DNS alignment details →</a>
 
 ## How we work
 
@@ -188,7 +188,7 @@ Often yes, schedule permitting, especially for Mac, Wi‑Fi, and email issues. A
 <p class="nap">
 <strong>Office (by appointment):</strong> 888 Prospect Street Suite 200, La Jolla, CA 92037 • <a class="gold-link" href="https://maps.app.goo.gl/hXw49HPZZkWU7s5E9" target="_blank" rel="noopener noreferrer">Google Maps</a><br>
 <strong>Service area:</strong> San Diego County, including La Jolla, Del Mar, and greater San Diego.<br>
-<strong>Phone:</strong> <a class="phone-line" href="tel:16198535008">(619) 853‑5008</a>
+<strong>Phone:</strong> <a class="phone-line" href="tel:+16198535008">(619) 853‑5008</a>
 </p>
 
 <p><a class="cta-button" href="https://book.squareup.com/appointments/mwhvoaiqecb5o2/location/LA35149CK62SV/services" target="_blank" rel="noopener noreferrer">Book an On-Site Visit</a></p>
